@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c8190498c4b946946be2a9e52869808b
+guid: 8a8a77339c11e9f4c89badc8ec8673fb
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6882178345322705218
-    second: PH_Farm_0
+      213: -4174092638863260752
+    second: PH_School_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -128,7 +128,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: PH_Farm_0
+      name: PH_School_0
       rect:
         serializedVersion: 2
         x: 0
@@ -143,8 +143,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 24178d1edb8628f50800000000000000
-      internalID: 6882178345322705218
+      spriteID: 0b38bf83cd4a216c0800000000000000
+      internalID: -4174092638863260752
       vertices: []
       indices: 
       edges: []

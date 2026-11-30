@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 93e9c0a4ae198904ea503e7fb4d6a89a
+guid: 7cb5f033756da8943b7856bdcbf1df39
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1158969199792124405
-    second: PH_Bunny_0
+      213: -5810550036822147235
+    second: PH_Rock_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -128,7 +128,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: PH_Bunny_0
+      name: PH_Rock_0
       rect:
         serializedVersion: 2
         x: 0
@@ -143,8 +143,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b0e85cc37a38aefe0800000000000000
-      internalID: -1158969199792124405
+      spriteID: d5f3591f687cc5fa0800000000000000
+      internalID: -5810550036822147235
       vertices: []
       indices: 
       edges: []
