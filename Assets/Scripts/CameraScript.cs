@@ -14,7 +14,6 @@ public class CameraScript : MonoBehaviour
 
     private void Update()
     {
-        Debug.Log("aaa");
         if (Input.mousePosition.x > Screen.width - edgeSize)
         {
             newPosition.x += movementSpeed;
