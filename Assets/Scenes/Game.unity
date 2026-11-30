@@ -272,12 +272,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 13343749}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a467d4ddaf9cabe4d9c14f13bbfd17ee, type: 3}
+  m_Script: {fileID: 11500000, guid: c96bf2e21af561f4abe074c57e6d5f9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraScript
-  edgeSize: 30
-  movementSpeed: 2
-  movementSensitivity: 2
+  movementSpeed: 0.02
 --- !u!4 &13343751
 Transform:
   m_ObjectHideFlags: 0
@@ -286,14 +284,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 13343749}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 8.1101, y: 0, z: 9.452541}
+  m_LocalRotation: {x: 0.5119508, y: -0, z: -0, w: 0.85901475}
+  m_LocalPosition: {x: 8.1101, y: -6.4651833, z: -1.6236715}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 899790010}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 61.588, y: 0, z: 0}
 --- !u!1 &224307957
 GameObject:
   m_ObjectHideFlags: 0
@@ -370,7 +368,7 @@ GameObject:
   - component: {fileID: 492054393}
   - component: {fileID: 492054392}
   m_Layer: 0
-  m_Name: Wall right
+  m_Name: Wall up
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -483,7 +481,7 @@ GameObject:
   - component: {fileID: 566707573}
   - component: {fileID: 566707572}
   m_Layer: 0
-  m_Name: Wall up
+  m_Name: Wall left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -766,7 +764,7 @@ GameObject:
   - component: {fileID: 1044856336}
   - component: {fileID: 1044856335}
   m_Layer: 0
-  m_Name: Wall down
+  m_Name: Wall right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1009,10 +1007,10 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1091641493}
+  - {fileID: 492054391}
+  - {fileID: 1464063001}
   - {fileID: 566707571}
   - {fileID: 1044856334}
-  - {fileID: 1464063001}
-  - {fileID: 492054391}
   m_Father: {fileID: 836869153}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1464063000
@@ -1028,7 +1026,7 @@ GameObject:
   - component: {fileID: 1464063003}
   - component: {fileID: 1464063002}
   m_Layer: 0
-  m_Name: Wall left
+  m_Name: Wall down
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1043,7 +1041,7 @@ Transform:
   m_GameObject: {fileID: 1464063000}
   serializedVersion: 2
   m_LocalRotation: {x: 0.000000026363567, y: -0.7071066, z: -0.70710707, w: -0.000000007450581}
-  m_LocalPosition: {x: -0, y: 1.33, z: -24.94}
+  m_LocalPosition: {x: 0, y: 1.33, z: -24.94}
   m_LocalScale: {x: 5, y: 5, z: 0.3107}
   m_ConstrainProportionsScale: 0
   m_Children: []
