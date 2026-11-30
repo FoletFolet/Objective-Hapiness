@@ -1,36 +1,50 @@
 using System;
+using System.Runtime.CompilerServices;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
+using UnityEngine.Windows;
+using static UnityEngine.UI.CanvasScaler;
 
 public class CameraScript : MonoBehaviour
 {
-    public int edgeSize;
+    private int edgeSize;
     public float movementSpeed;
     private Vector3 newPosition;
-    public float movementSensitivity;
+
+    private float mousePosX;
+    private float mousePosY;
+
     private void Awake()
     {
-        
+        edgeSize = Screen.width / 10;
     }
 
     private void Update()
     {
-        if (Input.mousePosition.x > Screen.width - edgeSize)
+        mousePosX = Mouse.current.position.x.ReadValue();
+        mousePosY = Mouse.current.position.y.ReadValue();
+
+        Debug.Log(mousePosX + " / " + (Screen.width - edgeSize));
+        if (mousePosX > Screen.width - edgeSize)
         {
-            newPosition.x += movementSpeed;
+            newPosition.x += Math.Abs(mousePosX - (Screen.width - edgeSize))/edgeSize * movementSpeed;
         }
-        else if (Input.mousePosition.x < edgeSize)
+        else if (mousePosX < edgeSize)
         {
-            newPosition.x -= movementSpeed;
+            newPosition.x -= Math.Abs(mousePosX - edgeSize) / edgeSize * movementSpeed;
         }
-        else if (Input.mousePosition.y > Screen.height - edgeSize)
+
+        if (mousePosY > Screen.height - edgeSize)
         {
-            newPosition.y += movementSpeed;
+            newPosition.z += Math.Abs(mousePosY - (Screen.height - edgeSize)) / edgeSize * movementSpeed;
         }
-        else if (Input.mousePosition.y < edgeSize)
+        else if (mousePosY < edgeSize)
         {
-            newPosition.y -=  movementSpeed;
+            newPosition.z -= Math.Abs(mousePosY - edgeSize) / edgeSize * movementSpeed;
         }
-        transform.position = Vector3.Lerp(transform.position, newPosition, Time.deltaTime * movementSensitivity);
+        //transform.position = Vector3.Lerp(transform.position, newPosition, Time.deltaTime);
+        transform.position = newPosition;
     }
 
 }
