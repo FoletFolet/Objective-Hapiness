@@ -14,7 +14,6 @@ public class BuildableToggle : MonoBehaviour
 
     public buildables buildable;
     GameObject Pointer;
-    
     Toggle toggle;
     void Awake()
     {
