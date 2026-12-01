@@ -1,9 +1,8 @@
-using System.Diagnostics;
 using UnityEngine;
 
-public class BuildablePointer : MonoBehaviour
+public class PointerScript : MonoBehaviour
 {
-    private GameObject Pointer;
+    private InputManager inputManager;
     public SpriteRenderer image;
     public Sprite House;
     public Sprite School;
@@ -14,15 +13,13 @@ public class BuildablePointer : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        Pointer = GetComponent<GameObject>();
+        inputManager = GameObject.FindGameObjectWithTag("GameController").GetComponent<InputManager>();
     }
 
     private void Update()
     {
-        if (isActive)
-        {
-            //
-        }
+        Vector3 mousePosition = inputManager.GetMousePos();
+        transform.position = mousePosition;
     }
 
     //Met l'image du pointeur à celle du batiment cliqué
