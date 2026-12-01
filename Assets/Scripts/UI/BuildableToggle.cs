@@ -1,3 +1,5 @@
+using System.Linq;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,19 +15,44 @@ public class BuildableToggle : MonoBehaviour
     }
 
     public buildables buildable;
-    GameObject Pointer;
-    Toggle toggle;
+    private GameObject Pointer;
+    private Toggle toggle;
+    public int baseWood;
+    private int wood;
+    public int baseStone;
+    private int stone;
+    public int baseFood;
+    private int food;
+    public int macons;
     void Awake()
     {
+        wood = baseWood;
+        stone = baseStone;
+        food = baseFood;
         toggle = GetComponent<Toggle>();
         toggle.onValueChanged.AddListener(checkIfOn); 
     }
 
     private void checkIfOn(bool value)
     {
-        if (value)
+        //Si le toggle est actif, afficher le pointeur (pour placer le batiment)
+        if (value && (Ressources.wood >= wood && Ressources.stone >= stone && Ressources.food >= food))
         {
-            Pointer.GetComponent<BuildablePointer>().UpdateImage(buildable.ToString());
+            GameObject[] totalBunnies = GameObject.FindGameObjectsWithTag("Bunny");
+            List<GameObject> availableBunnies = new List<GameObject>();
+            foreach (GameObject bunny in totalBunnies)
+            {
+                BunnyScript bunnyScript = bunny.GetComponent<BunnyScript>();
+                if (!bunnyScript.isWorking && bunnyScript.job.ToString() == "Macon")
+                {
+                    availableBunnies.Add(bunny);
+                }
+            }
+            if (availableBunnies.Count > macons)
+            {
+                Debug.Log("AAAAAAAAAAAAAAAA");
+            }
         }
+        else toggle.isOn = false;
     }
 }

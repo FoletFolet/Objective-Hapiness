@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Bunny
   - House
+  - Pointer
   layers:
   - Default
   - TransparentFX
