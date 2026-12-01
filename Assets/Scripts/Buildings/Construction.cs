@@ -50,7 +50,6 @@ public class Construction : MonoBehaviour
                 break;
         }
         neededBunnies = build.GetComponent<BuildableToggle>().macons;
-        Debug.Log(neededBunnies);
     }
     // Update is called once per frame
     void Update()

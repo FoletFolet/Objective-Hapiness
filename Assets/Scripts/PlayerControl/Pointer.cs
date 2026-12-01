@@ -37,6 +37,7 @@ public class PointerScript : MonoBehaviour
             if (child.tag == "Builds") Destroy(child.gameObject);
         }
         GameObject Build;
+        //Crée le batiment correspondant
         switch (Buildable)
         {
             case "House":
@@ -58,6 +59,7 @@ public class PointerScript : MonoBehaviour
                 Build = Instantiate(House, transform.position, Quaternion.identity);
                 break;
         }
+        //Désactive les collisions du batiment
         Build.GetComponent<Collider>().enabled = false;
         Build.GetComponent<NavMeshObstacle>().enabled = false;
         Build.transform.parent = transform;
@@ -65,10 +67,13 @@ public class PointerScript : MonoBehaviour
 
     public void PlaceBuild(GameObject build)
     {
+        //Place le batiment
         build.transform.parent = null;
         build.GetComponent<Construction>().OnPlaced();
+        //Réactive les collisions
         build.GetComponent<Collider>().enabled = true;
         build.GetComponent<NavMeshObstacle>().enabled = true;
+        //Retire les ressources nécessaires
         BuildableToggleGroup buildableToggleGroup = toggleGroupBuild.GetComponent<BuildableToggleGroup>();
         buildableToggleGroup.setOff();
 

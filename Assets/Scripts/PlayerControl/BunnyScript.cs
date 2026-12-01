@@ -15,15 +15,4 @@ public class BunnyScript : MonoBehaviour
     public bool isTired;
     public bool isHungry;
     public bool isWorking;
-
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }
