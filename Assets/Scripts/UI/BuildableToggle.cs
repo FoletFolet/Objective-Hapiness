@@ -19,10 +19,13 @@ public class BuildableToggle : MonoBehaviour
     public GameObject Pointer;
     private Toggle toggle;
     public int baseWood;
+    public int upgradeWood;
     private int wood;
     public int baseStone;
+    public int upgradeStone;
     private int stone;
     public int baseFood;
+    public int upgradeFood;
     private int food;
     public int macons;
     void Awake()
@@ -56,5 +59,16 @@ public class BuildableToggle : MonoBehaviour
             }
         }
         else toggle.isOn = false;
+    }
+    public void UseRessources()
+    {
+        //Enlève les ressources du joueur
+        Ressources.wood -= wood;
+        Ressources.stone -= stone;
+        Ressources.food -= food;
+        //Ajoute du prix pour les prochain builds
+        wood += upgradeWood;
+        stone += upgradeStone;
+        food += upgradeFood;
     }
 }

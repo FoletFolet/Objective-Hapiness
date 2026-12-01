@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.AI;
+using UnityEngine.UI;
 
 public class PointerScript : MonoBehaviour
 {
@@ -8,8 +10,7 @@ public class PointerScript : MonoBehaviour
     public GameObject Farm;
     public GameObject Library;
     public GameObject Museum;
-    public bool isActive;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public ToggleGroup toggleGroupBuild;
     void Start()
     {
         inputManager = GameObject.FindGameObjectWithTag("GameController").GetComponent<InputManager>();
@@ -19,11 +20,22 @@ public class PointerScript : MonoBehaviour
     {
         Vector3 mousePosition = inputManager.GetMousePos();
         transform.position = mousePosition;
+        if (Input.GetMouseButtonDown(0))
+        {
+            foreach (Transform child in transform)
+            {
+                if (child.tag == "Builds") PlaceBuild(child.gameObject);
+            }
+        }
     }
 
     //Met l'image du pointeur à celle du batiment cliqué
     public void UpdateBuilding(string Buildable)
     {
+        foreach (Transform child in transform)
+        {
+            if (child.tag == "Builds") Destroy(child.gameObject);
+        }
         GameObject Build;
         switch (Buildable)
         {
@@ -46,6 +58,18 @@ public class PointerScript : MonoBehaviour
                 Build = Instantiate(House, transform.position, Quaternion.identity);
                 break;
         }
+        Build.GetComponent<Collider>().enabled = false;
+        Build.GetComponent<NavMeshObstacle>().enabled = false;
         Build.transform.parent = transform;
+    }
+
+    public void PlaceBuild(GameObject build)
+    {
+        build.transform.parent = null;
+        build.GetComponent<Collider>().enabled = true;
+        build.GetComponent<NavMeshObstacle>().enabled = true;
+        BuildableToggleGroup buildableToggleGroup = toggleGroupBuild.GetComponent<BuildableToggleGroup>();
+        buildableToggleGroup.setOff();
+
     }
 }
