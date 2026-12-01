@@ -4,7 +4,7 @@ using UnityEngine.AI;
 public class PlayerController : MonoBehaviour
 {
 
-    public Camera cam;
+    //public Camera cam;
 
     public NavMeshAgent agent;
 
@@ -27,7 +27,6 @@ public class PlayerController : MonoBehaviour
         */
 
         //Le bunny va vers le GO cible
-        if (bunnyTarget == null) return;
-        agent.SetDestination(bunnyTarget.transform.position);
+        if (bunnyTarget != null) agent.SetDestination(bunnyTarget.transform.position);
     }
 }

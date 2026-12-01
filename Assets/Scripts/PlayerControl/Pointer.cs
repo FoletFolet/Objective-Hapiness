@@ -66,6 +66,7 @@ public class PointerScript : MonoBehaviour
     public void PlaceBuild(GameObject build)
     {
         build.transform.parent = null;
+        build.GetComponent<Construction>().OnPlaced();
         build.GetComponent<Collider>().enabled = true;
         build.GetComponent<NavMeshObstacle>().enabled = true;
         BuildableToggleGroup buildableToggleGroup = toggleGroupBuild.GetComponent<BuildableToggleGroup>();
