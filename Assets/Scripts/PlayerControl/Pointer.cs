@@ -3,12 +3,11 @@ using UnityEngine;
 public class PointerScript : MonoBehaviour
 {
     private InputManager inputManager;
-    public SpriteRenderer image;
-    public Sprite House;
-    public Sprite School;
-    public Sprite Farm;
-    public Sprite Library;
-    public Sprite Museum;
+    public GameObject House;
+    public GameObject School;
+    public GameObject Farm;
+    public GameObject Library;
+    public GameObject Museum;
     public bool isActive;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -23,25 +22,30 @@ public class PointerScript : MonoBehaviour
     }
 
     //Met l'image du pointeur à celle du batiment cliqué
-    public void UpdateImage(string Buildable)
+    public void UpdateBuilding(string Buildable)
     {
+        GameObject Build;
         switch (Buildable)
         {
             case "House":
-                image.sprite = House;
+                Build = Instantiate(House, transform.position, Quaternion.identity);
                 break;
             case "School":
-                image.sprite = School;
+                Build = Instantiate(School, transform.position, Quaternion.identity);
                 break;
             case "Farm":
-                image.sprite = Farm;
+                Build = Instantiate(Farm, transform.position, Quaternion.identity);
                 break;
             case "Library":
-                image.sprite = Library;
+                Build = Instantiate(Library, transform.position, Quaternion.identity);
                 break;
             case "Museum":
-                image.sprite = Museum;
+                Build = Instantiate(Museum, transform.position, Quaternion.identity);
+                break;
+            default:
+                Build = Instantiate(House, transform.position, Quaternion.identity);
                 break;
         }
+        Build.transform.parent = transform;
     }
 }

@@ -1241,6 +1241,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildableToggle
   buildable: 0
+  Pointer: {fileID: 1779482997}
   baseWood: 20
   baseStone: 15
   baseFood: 0
@@ -1900,6 +1901,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildableToggle
   buildable: 1
+  Pointer: {fileID: 1779482997}
   baseWood: 10
   baseStone: 8
   baseFood: 0
@@ -3167,6 +3169,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildableToggle
   buildable: 0
+  Pointer: {fileID: 1779482997}
   baseWood: 100
   baseStone: 100
   baseFood: 0
@@ -5297,12 +5300,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 812ae34a071337048a989e0f7c8286e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PointerScript
-  image: {fileID: 0}
-  House: {fileID: 0}
-  School: {fileID: 0}
-  Farm: {fileID: 0}
-  Library: {fileID: 0}
-  Museum: {fileID: 0}
+  House: {fileID: 6692602723707511811, guid: 778ad9410f495e14c8d8b69a0b868a4a, type: 3}
+  School: {fileID: 8292016233797929273, guid: 44d6997d934a38946aa90af0bd9e8c58, type: 3}
+  Farm: {fileID: 3784774581867525744, guid: 2a5aa4fc110b7c546a8eaf4790f2b5eb, type: 3}
+  Library: {fileID: 534237005420779992, guid: a97965ed1f9ae9747a6c2173a164eda4, type: 3}
+  Museum: {fileID: 7295471972047412605, guid: 7eb1c5677f3cc2a459362d85277ca5e9, type: 3}
   isActive: 0
 --- !u!1 &1784437610
 GameObject:
@@ -6020,6 +6022,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildableToggle
   buildable: 0
+  Pointer: {fileID: 1779482997}
   baseWood: 3
   baseStone: 2
   baseFood: 0
@@ -6158,6 +6161,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildableToggle
   buildable: 0
+  Pointer: {fileID: 1779482997}
   baseWood: 35
   baseStone: 25
   baseFood: 0

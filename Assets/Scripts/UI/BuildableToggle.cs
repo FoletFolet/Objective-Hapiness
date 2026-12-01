@@ -2,6 +2,7 @@ using System.Linq;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Reflection;
 
 public class BuildableToggle : MonoBehaviour
 {
@@ -15,7 +16,7 @@ public class BuildableToggle : MonoBehaviour
     }
 
     public buildables buildable;
-    private GameObject Pointer;
+    public GameObject Pointer;
     private Toggle toggle;
     public int baseWood;
     private int wood;
@@ -50,7 +51,8 @@ public class BuildableToggle : MonoBehaviour
             }
             if (availableBunnies.Count > macons)
             {
-                Debug.Log("AAAAAAAAAAAAAAAA");
+                PointerScript pointerScript = Pointer.GetComponent<PointerScript>();
+                pointerScript.UpdateBuilding(buildable.ToString());
             }
         }
         else toggle.isOn = false;
