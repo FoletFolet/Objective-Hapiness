@@ -9,17 +9,12 @@ using static UnityEngine.UI.CanvasScaler;
 public class CameraScript : MonoBehaviour
 {
     //paramètres initiaux de la caméra
-    private int edgeSize;
+    public int edgeSize;
     public float movementSpeed;
     private Vector3 newPosition;
 
     private float mousePosX;
     private float mousePosY;
-
-    private void Awake()
-    {
-        edgeSize = Screen.width / 10;
-    }
 
     private void Update()
     {
@@ -31,20 +26,20 @@ public class CameraScript : MonoBehaviour
         //La vitesse de déplacement est proportionnelle à la distance au boord de la caméra
         if (mousePosX > Screen.width - edgeSize)
         {
-            newPosition.x += Math.Abs(mousePosX - (Screen.width - edgeSize))/edgeSize * movementSpeed;
+            newPosition.x += Math.Min(Math.Abs(mousePosX - (Screen.width - edgeSize)) / edgeSize * movementSpeed, movementSpeed);
         }
         else if (mousePosX < edgeSize)
         {
-            newPosition.x -= Math.Abs(mousePosX - edgeSize) / edgeSize * movementSpeed;
+            newPosition.x -= Math.Min(Math.Abs(mousePosX - edgeSize) / edgeSize * movementSpeed, movementSpeed);
         }
 
         if (mousePosY > Screen.height - edgeSize)
         {
-            newPosition.z += Math.Abs(mousePosY - (Screen.height - edgeSize)) / edgeSize * movementSpeed;
+            newPosition.z += Math.Min(Math.Abs(mousePosY - (Screen.height - edgeSize)) / edgeSize * movementSpeed, movementSpeed);
         }
         else if (mousePosY < edgeSize)
         {
-            newPosition.z -= Math.Abs(mousePosY - edgeSize) / edgeSize * movementSpeed;
+            newPosition.z -= Math.Min(Math.Abs(mousePosY - edgeSize) / edgeSize * movementSpeed, movementSpeed);
         }
 
         //Déplace la caméra à sa nouvelle position
