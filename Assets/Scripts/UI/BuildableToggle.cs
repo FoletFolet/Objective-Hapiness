@@ -43,6 +43,7 @@ public class BuildableToggle : MonoBehaviour
         if (value && (Ressources.wood >= wood && Ressources.stone >= stone && Ressources.food >= food))
         {
             GameObject[] totalBunnies = GameObject.FindGameObjectsWithTag("Bunny");
+            //Liste de lapins maçons disponibles
             List<GameObject> availableBunnies = new List<GameObject>();
             foreach (GameObject bunny in totalBunnies)
             {
@@ -52,6 +53,7 @@ public class BuildableToggle : MonoBehaviour
                     availableBunnies.Add(bunny);
                 }
             }
+            //Si on a assez de lapin disponibles, on peut placer le batiment
             if (availableBunnies.Count > macons)
             {
                 PointerScript pointerScript = Pointer.GetComponent<PointerScript>();

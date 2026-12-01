@@ -11,6 +11,7 @@ public class BuildableToggleGroup : MonoBehaviour
         toggleGroup = GetComponent<ToggleGroup>();
     }
 
+    //Désactive le toggle et utilise les ressources pour la construction
     public void setOff()
     {
         Toggle activeToggle = toggleGroup.ActiveToggles().FirstOrDefault();

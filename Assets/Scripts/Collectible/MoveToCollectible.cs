@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using static UnityEditor.PlayerSettings;
 
-public class BunnyGo : MonoBehaviour
+public class MoveToCollectible : MonoBehaviour
 {
     public bool isOccupied;
     public enum jobs
