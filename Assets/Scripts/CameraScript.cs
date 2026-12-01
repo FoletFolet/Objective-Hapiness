@@ -8,6 +8,7 @@ using static UnityEngine.UI.CanvasScaler;
 
 public class CameraScript : MonoBehaviour
 {
+    //paramètres initiaux de la caméra
     private int edgeSize;
     public float movementSpeed;
     private Vector3 newPosition;
@@ -22,10 +23,12 @@ public class CameraScript : MonoBehaviour
 
     private void Update()
     {
+        //Position de la souris sur l'écran
         mousePosX = Mouse.current.position.x.ReadValue();
         mousePosY = Mouse.current.position.y.ReadValue();
 
-        Debug.Log(mousePosX + " / " + (Screen.width - edgeSize));
+        //Déplace la caméra si la souris est sur le bord de l'écran
+        //La vitesse de déplacement est proportionnelle à la distance au boord de la caméra
         if (mousePosX > Screen.width - edgeSize)
         {
             newPosition.x += Math.Abs(mousePosX - (Screen.width - edgeSize))/edgeSize * movementSpeed;
@@ -43,7 +46,8 @@ public class CameraScript : MonoBehaviour
         {
             newPosition.z -= Math.Abs(mousePosY - edgeSize) / edgeSize * movementSpeed;
         }
-        //transform.position = Vector3.Lerp(transform.position, newPosition, Time.deltaTime);
+
+        //Déplace la caméra à sa nouvelle position
         transform.position = newPosition;
     }
 
