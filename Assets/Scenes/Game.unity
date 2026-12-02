@@ -2721,7 +2721,7 @@ GameObject:
   - component: {fileID: 812856498}
   - component: {fileID: 812856497}
   m_Layer: 0
-  m_Name: Directional Light
+  m_Name: Sun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5608,8 +5608,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43421ba0e50bd144fb00460525e1faf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoucleGameplay
+  Sun: {fileID: 812856495}
   baseSpeedMult: 1
-  _totalDayTime: 1
+  _totalDayTime: 90
   dayText: {fileID: 1290903753}
   rabbitText: {fileID: 645253822}
   dayState: Jour

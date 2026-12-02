@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
@@ -7,6 +8,7 @@ using UnityEngine.UI;
 
 public class BoucleGameplay : MonoBehaviour
 {
+    public GameObject Sun;
     public static bool isPaused;
     public int baseSpeedMult;
     public static int speedMult;
@@ -33,6 +35,9 @@ public class BoucleGameplay : MonoBehaviour
     {
         //Le timer continue tant qu'il fait jour et que le jeu n'est pas en pause
         if (!isPaused && dayState == "Jour") dayTime -= Time.deltaTime * speedMult;
+
+        //Soleil qui fait une rotation lors de la journée
+        Sun.transform.eulerAngles = new Vector3(50f, dayTime*360/totalDayTime, 0f);
 
         //A la fin de la journée
         if (dayTime <= 0 && dayState == "Jour")
