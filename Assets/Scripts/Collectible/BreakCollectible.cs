@@ -1,9 +1,13 @@
 using UnityEngine;
+using System.Collections;
+using UnityEngine.AI;
 
 public class BreakCollectible : MonoBehaviour
 {
     public int timeDestroy;
     public int ressourceQuantity;
+    public int baseCooldown;
+    public int Cooldown;
     public enum ressources
     {
         Wood,
@@ -12,8 +16,61 @@ public class BreakCollectible : MonoBehaviour
     }
     public ressources ressource;
     // Update is called once per frame
-    void Update()
+    public void StartBreaking()
     {
-        
+        StartCoroutine(BreakTimer());
+    }
+
+    public IEnumerator BreakTimer()
+    {
+        float chrono = 0;
+        while (chrono < timeDestroy)
+        {
+            if (!BoucleGameplay.isPaused)
+            {
+                chrono += Time.deltaTime * BoucleGameplay.speedMult;
+            }
+            yield return null;
+        }
+        Break();
+    }
+
+    public void Break()
+    {
+        //Ajouter à nos ressources
+        switch (ressource)
+        {
+            case ressources.Wood:
+                Ressources.wood += ressourceQuantity;
+                break;
+            case ressources.Stone:
+                Ressources.stone += ressourceQuantity;
+                break;
+            case ressources.Food:
+                Ressources.food += ressourceQuantity;
+                break;
+        }
+        //Rendre l'objet invisible et non interragissable
+        GetComponentInChildren<SpriteRenderer>().enabled = false;
+        GetComponent<Collider>().enabled = false;
+        GetComponent<NavMeshObstacle>().enabled = false;
+        Cooldown = baseCooldown;
+        //Le lapin peut recommencer à travailler
+        GameObject bunny = GetComponent<MoveToCollectible>().assignedBunny;
+        bunny.GetComponent<BunnyScript>().isWorking = false;
+    }
+
+    public void Timer()
+    {
+        Cooldown--;
+        if (Cooldown == -1) Respawn();
+    }
+
+    public void Respawn()
+    {
+        //L'objet redevient visible et interragissable
+        GetComponentInChildren<Renderer>().enabled = true;
+        GetComponent<Collider>().enabled = true;
+        GetComponent<NavMeshObstacle>().enabled = true;
     }
 }

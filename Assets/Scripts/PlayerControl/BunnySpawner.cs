@@ -6,18 +6,19 @@ public class BunnySpawner : MonoBehaviour
 {
     [SerializeField] private GameObject bunnyPrefab;
     [SerializeField] private float spawnInterval = 45f;
-
-    private IEnumerator Start()
+    private float time = 0;
+    private void Update()
     {
-        WaitForSeconds wait = new WaitForSeconds(spawnInterval);
-
-        while (true)
+        if (time < spawnInterval && BoucleGameplay.dayState == "Jour" && !BoucleGameplay.isPaused)
         {
-            yield return wait;
+            time += Time.deltaTime * BoucleGameplay.speedMult;
+        }
+        if (time > spawnInterval)
+        {
             SpawnBunny();
+            time = 0;
         }
     }
-
     private void SpawnBunny()
     {
         Vector3 spawnPosition = transform.position;

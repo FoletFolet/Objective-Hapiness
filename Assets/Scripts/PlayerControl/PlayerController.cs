@@ -4,17 +4,45 @@ using UnityEngine.AI;
 public class PlayerController : MonoBehaviour
 {
     public NavMeshAgent agent;
-
+    public float maxSpeed;
+    private MoveToCollectible moveToCollectible;
     public GameObject bunnyTarget;
 
     void Update()
     {
-        //Le bunny va vers le GO cible
-        if (bunnyTarget != null) agent.SetDestination(bunnyTarget.transform.position);
-
-        if (agent.remainingDistance <= agent.stoppingDistance && agent.velocity == new Vector3(0,0,0))
+        agent.speed = maxSpeed * BoucleGameplay.speedMult;
+        //Si le bunny a une cible
+        if (bunnyTarget != null)
         {
+            //SI c'est le jour
+            if (BoucleGameplay.dayState == "Jour")
+            {
+                //Si le bunny est arrivé
+                moveToCollectible = bunnyTarget.GetComponent<MoveToCollectible>();
+                if (agent.remainingDistance <= agent.stoppingDistance && !moveToCollectible.isOccupied && !agent.pathPending)
+                {
+                    BreakCollectible breakCollectible = bunnyTarget.GetComponent<BreakCollectible>();
+                    moveToCollectible.isOccupied = true;
+                    breakCollectible.StartBreaking();
+                }
+            }
+            else
+            {
+                //Si le bunny est arrivé
+                if (agent.remainingDistance <= agent.stoppingDistance && !agent.pathPending)
+                {
+                    GetComponentInChildren<SpriteRenderer>().enabled = false;
+                    GetComponent<Collider>().enabled = false;
+                    GetComponent<NavMeshAgent>().enabled = false;
+                    bunnyTarget = null;
+                }
+            }
 
         }
+    }
+    public void MoveToTarget()
+    {
+        //Le bunny va vers le GO cible
+        agent.SetDestination(bunnyTarget.transform.position);
     }
 }

@@ -1,9 +1,10 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class House : MonoBehaviour
 {
     public int maxAvailable;
-    public int currentResidents;
+    public List<GameObject> currentResidents;
     void Start()
     {
         

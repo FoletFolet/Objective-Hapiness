@@ -12,21 +12,22 @@ public class MoveToCollectible : MonoBehaviour
         Cueilleur
     }
     public jobs job;
+    public GameObject assignedBunny;
 
     private void OnMouseDown()
     {
         GameObject[] totalBunnies = GameObject.FindGameObjectsWithTag("Bunny");
-        //Liste des lapins qui ont le rôle attendu et qui sont disponibles
+        //Liste des lapins qui ont le rôle attendu, qui ne travaillent pas et qui ne sont pas fatigués
         List<GameObject> availableBunnies = new List<GameObject>();
         foreach (GameObject bunny in totalBunnies)
         {
             BunnyScript bunnyScript = bunny.GetComponent<BunnyScript>();
-            if (!bunnyScript.isWorking && bunnyScript.job.ToString() == job.ToString())
+            if (!bunnyScript.isWorking && bunnyScript.job.ToString() == job.ToString() && !bunnyScript.isTired)
             {
                 availableBunnies.Add(bunny);
             }
         }
-        //Si la liste contient au moins un lapin, prnd le lapin le plus proche
+        //Si la liste contient au moins un lapin, prend le lapin le plus proche
         if (availableBunnies.Count > 0)
         {
             GameObject nearestBunny = availableBunnies[0];
@@ -37,10 +38,12 @@ public class MoveToCollectible : MonoBehaviour
                     nearestBunny = bunny;
                 }
             }
+            assignedBunny = nearestBunny;
             //Définit la target du lapin le plus proche au collectible
-            PlayerController playerController = nearestBunny.GetComponent<PlayerController>();
+            PlayerController playerController = assignedBunny.GetComponent<PlayerController>();
             playerController.bunnyTarget = transform.gameObject;
-            BunnyScript bunnyScript = nearestBunny.GetComponent<BunnyScript>();
+            playerController.MoveToTarget();
+            BunnyScript bunnyScript = assignedBunny.GetComponent<BunnyScript>();
             bunnyScript.isWorking = true;
         }
 
