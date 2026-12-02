@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class Construction : MonoBehaviour
@@ -62,16 +64,27 @@ public class Construction : MonoBehaviour
             List<GameObject> availableBunnies = new List<GameObject>();
             foreach (GameObject bunny in GameObject.FindGameObjectsWithTag("Bunny"))
             {
+                //Lapins disponibles
                 BunnyScript bunnyScript = bunny.GetComponent<BunnyScript>();
-                Debug.Log(!bunnyScript.isWorking && bunnyScript.job.ToString() == "Macon" && !bunnyScript.isTired);
                 if (!bunnyScript.isWorking && bunnyScript.job.ToString() == "Macon" && !bunnyScript.isTired)
                 {
-                    workingBunnies.Add(bunny);
-                    bunnyScript.isWorking = true;
-                    bunny.GetComponent<PlayerController>().bunnyTarget = gameObject;
-                    bunny.GetComponent<PlayerController>().targetType = "Building";
-                    bunny.GetComponent<PlayerController>().MoveToTarget();
+                    availableBunnies.Add(bunny);
                 }
+            }
+
+            //Trie la liste en fonction de la distance avec le batiment
+            availableBunnies = availableBunnies.OrderBy(bunny => (bunny.transform.position - transform.position).sqrMagnitude).ToList();
+
+            for (int i = 0; i < availableBunnies.Count; i++)
+            {
+                GameObject bunny = availableBunnies[i];
+                BunnyScript bunnyScript = bunny.GetComponent<BunnyScript>();
+                workingBunnies.Add(bunny);
+                bunnyScript.isWorking = true;
+                bunny.GetComponent<PlayerController>().bunnyTarget = gameObject;
+                bunny.GetComponent<PlayerController>().targetType = "Building";
+                bunny.GetComponent<PlayerController>().MoveToTarget();
+                Debug.Log(bunny.gameObject.name + " / " + availableBunnies.Count);
             }
         }
         //Si assez de macons travaillent, on incrémente le minuteur
@@ -81,6 +94,7 @@ public class Construction : MonoBehaviour
         if (chrono >= constructionTime) ConstructionFinished();
     }
 
+    //Renvoie true si tout les lapins sont proche de leur cible
     public bool workersNear()
     {
         foreach (GameObject bunny in workingBunnies)
