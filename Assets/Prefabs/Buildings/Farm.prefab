@@ -28,9 +28,9 @@ Transform:
   m_GameObject: {fileID: 2080134962104512295}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.0217168, y: 0.00000066212215, z: -5.830963}
+  m_LocalPosition: {x: -26.05, y: 0.00000066212215, z: 0.37}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 124097262629211366}
   m_Father: {fileID: 0}
@@ -103,7 +103,7 @@ GameObject:
   - component: {fileID: 124097262629211366}
   - component: {fileID: 345450315181877057}
   m_Layer: 0
-  m_Name: PH_Farm
+  m_Name: Farm_Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -118,9 +118,9 @@ Transform:
   m_GameObject: {fileID: 3617292227654334486}
   serializedVersion: 2
   m_LocalRotation: {x: 0.38268325, y: -0, z: -0, w: 0.9238796}
-  m_LocalPosition: {x: 0, y: 0.7, z: 0}
+  m_LocalPosition: {x: 0, y: 3.31, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1779800673870875717}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
@@ -173,7 +173,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 0a4c0e0b9769f6a40b92a1df54eabed2, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ac0bce464d641eb45b5a569c7f0de373, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
