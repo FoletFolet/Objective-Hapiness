@@ -28,7 +28,7 @@ public class PlayerController : MonoBehaviour
                         moveToCollectible.isOccupied = true;
                         breakCollectible.StartBreaking();
                     }
-                    else if (targetType == "Build") { }
+                    else if (targetType == "House") { }
                 }
             }
             else
