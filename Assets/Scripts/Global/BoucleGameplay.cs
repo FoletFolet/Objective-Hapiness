@@ -104,6 +104,7 @@ public class BoucleGameplay : MonoBehaviour
                     //Met le lapin dans la maison si il a la place
                     house.currentResidents.Add(bunny);
                     bunny.GetComponent<PlayerController>().bunnyTarget = house.gameObject;
+                    bunny.GetComponent<PlayerController>().targetType = "House";
                     bunny.GetComponent<PlayerController>().MoveToTarget();
                     break;
                 }

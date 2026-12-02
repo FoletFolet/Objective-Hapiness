@@ -38,6 +38,7 @@ public class SchoolButtons : MonoBehaviour
         //prend le bébé lapin le plus proche si il existe
         if (babyBunny.Count > 0)
         {
+
             School.LearnBunny(babyBunny[0], job.ToString());
         }
     }

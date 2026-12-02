@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Linq;
 
 public class School : MonoBehaviour
 {
@@ -20,6 +21,13 @@ public class School : MonoBehaviour
     {
         BunnyScript bunnyScript = bunny.GetComponent<BunnyScript>();
         bunnyScript.isWorking = true;
-        Debug.Log("b");
+
+        //Définit l'école la plus proche
+        List<GameObject> schools = FindObjectsByType<School>().Select(s => s.gameObject).OrderBy(s => (s.transform.position - bunny.transform.position).sqrMagnitude).ToList();
+        PlayerController playerController = bunny.GetComponent<PlayerController>();
+        //Déplace le lapin
+        playerController.bunnyTarget = schools[0];
+        playerController.targetType = "School";
+        playerController.MoveToTarget();
     }
 }
