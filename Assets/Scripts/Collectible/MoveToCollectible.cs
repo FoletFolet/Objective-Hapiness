@@ -42,6 +42,7 @@ public class MoveToCollectible : MonoBehaviour
             //Définit la target du lapin le plus proche au collectible
             PlayerController playerController = assignedBunny.GetComponent<PlayerController>();
             playerController.bunnyTarget = transform.gameObject;
+            playerController.targetType = "Collectible";
             playerController.MoveToTarget();
             BunnyScript bunnyScript = assignedBunny.GetComponent<BunnyScript>();
             bunnyScript.isWorking = true;

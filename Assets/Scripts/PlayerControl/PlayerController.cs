@@ -7,6 +7,7 @@ public class PlayerController : MonoBehaviour
     public float maxSpeed;
     private MoveToCollectible moveToCollectible;
     public GameObject bunnyTarget;
+    public string targetType;
 
     void Update()
     {
@@ -19,11 +20,15 @@ public class PlayerController : MonoBehaviour
             {
                 //Si le bunny est arrivé
                 moveToCollectible = bunnyTarget.GetComponent<MoveToCollectible>();
-                if (agent.remainingDistance <= agent.stoppingDistance && !moveToCollectible.isOccupied && !agent.pathPending)
+                if (agent.remainingDistance <= agent.stoppingDistance && !agent.pathPending && agent)
                 {
-                    BreakCollectible breakCollectible = bunnyTarget.GetComponent<BreakCollectible>();
-                    moveToCollectible.isOccupied = true;
-                    breakCollectible.StartBreaking();
+                    if (targetType == "Collectible" && !moveToCollectible.isOccupied)
+                    {
+                        BreakCollectible breakCollectible = bunnyTarget.GetComponent<BreakCollectible>();
+                        moveToCollectible.isOccupied = true;
+                        breakCollectible.StartBreaking();
+                    }
+                    else if (targetType == "Build") { }
                 }
             }
             else

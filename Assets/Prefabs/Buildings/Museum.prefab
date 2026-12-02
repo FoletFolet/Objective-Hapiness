@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 4842002525161637918}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.56, y: -0.00000007374399, z: -6.2150764}
+  m_LocalPosition: {x: 4.0610533, y: 0.00000015228034, z: -5.9594693}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -79,7 +79,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4842002525161637918}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 360c249a7c1b4a64291b41fc51462638, type: 3}
   m_Name: 
@@ -90,7 +90,7 @@ MonoBehaviour:
   constructionTime: 180
   chrono: 0
   built: 0
-  workingBunnies: 0
+  workingBunnies: []
   neededBunnies: 0
 --- !u!1 &8019209531940869288
 GameObject:

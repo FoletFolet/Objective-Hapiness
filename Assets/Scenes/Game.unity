@@ -619,6 +619,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bunny
       objectReference: {fileID: 0}
+    - target: {fileID: 5922138083260475788, guid: 38638c1d59ba01441b39b1c6d745c98a, type: 3}
+      propertyPath: job
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 8698774580782557017, guid: 38638c1d59ba01441b39b1c6d745c98a, type: 3}
       propertyPath: m_LocalPosition.x
       value: -12.52
@@ -2828,6 +2832,67 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 860819263}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &861471779
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2956264765780279111, guid: 38638c1d59ba01441b39b1c6d745c98a, type: 3}
+      propertyPath: m_Name
+      value: Bunny (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5922138083260475788, guid: 38638c1d59ba01441b39b1c6d745c98a, type: 3}
+      propertyPath: job
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8698774580782557017, guid: 38638c1d59ba01441b39b1c6d745c98a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -12.52
+      objectReference: {fileID: 0}
+    - target: {fileID: 8698774580782557017, guid: 38638c1d59ba01441b39b1c6d745c98a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.00000020978834
+      objectReference: {fileID: 0}
+    - target: {fileID: 8698774580782557017, guid: 38638c1d59ba01441b39b1c6d745c98a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3.93
+      objectReference: {fileID: 0}
+    - target: {fileID: 8698774580782557017, guid: 38638c1d59ba01441b39b1c6d745c98a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8698774580782557017, guid: 38638c1d59ba01441b39b1c6d745c98a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8698774580782557017, guid: 38638c1d59ba01441b39b1c6d745c98a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8698774580782557017, guid: 38638c1d59ba01441b39b1c6d745c98a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8698774580782557017, guid: 38638c1d59ba01441b39b1c6d745c98a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8698774580782557017, guid: 38638c1d59ba01441b39b1c6d745c98a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8698774580782557017, guid: 38638c1d59ba01441b39b1c6d745c98a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 38638c1d59ba01441b39b1c6d745c98a, type: 3}
 --- !u!1 &891653453
 GameObject:
   m_ObjectHideFlags: 0
@@ -5190,7 +5255,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoucleGameplay
   Sun: {fileID: 812856495}
   baseSpeedMult: 1
-  _totalDayTime: 10
+  _totalDayTime: 90
   dayText: {fileID: 1290903753}
   rabbitText: {fileID: 645253822}
   clockHand: {fileID: 1706046392}
@@ -5270,7 +5335,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BunnySpawner
   bunnyPrefab: {fileID: 2956264765780279111, guid: 38638c1d59ba01441b39b1c6d745c98a, type: 3}
-  spawnInterval: 3
+  spawnInterval: 10
 --- !u!1 &2110773871
 GameObject:
   m_ObjectHideFlags: 0
@@ -5392,6 +5457,7 @@ SceneRoots:
   - {fileID: 663043711}
   - {fileID: 715863917}
   - {fileID: 192148873}
+  - {fileID: 861471779}
   - {fileID: 1840967}
   - {fileID: 333483688}
   - {fileID: 1857624371}

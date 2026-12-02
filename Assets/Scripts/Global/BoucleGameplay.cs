@@ -88,7 +88,11 @@ public class BoucleGameplay : MonoBehaviour
     {
         //Envoie tout les lapins à la maison disponible la plus proche
         List<GameObject> ListBunnyOutside = GameObject.FindGameObjectsWithTag("Bunny").ToList();
-        House[] Houses = FindObjectsByType<House>();
+        List<House> Houses = FindObjectsByType<House>().ToList();
+        foreach (House House in Houses)
+        {
+            if (House.GetComponent<Construction>().enabled) Houses.Remove(House);
+        }
         foreach (GameObject bunny in ListBunnyOutside)
         {
             //Crée une liste de toutes les maisons en le triant en fonction de la distance
