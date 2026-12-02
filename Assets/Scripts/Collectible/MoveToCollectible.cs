@@ -46,6 +46,9 @@ public class MoveToCollectible : MonoBehaviour
             playerController.MoveToTarget();
             BunnyScript bunnyScript = assignedBunny.GetComponent<BunnyScript>();
             bunnyScript.isWorking = true;
+
+            //Désactive l'errance du lapin 
+            assignedBunny.GetComponent<BunnyWander>().enabled = false;
         }
 
     }

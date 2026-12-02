@@ -6110,7 +6110,7 @@ GameObject:
   m_Layer: 0
   m_Name: Rock
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: 3936346786652291628, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -27060,7 +27060,7 @@ GameObject:
   m_Layer: 0
   m_Name: Bush
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: 3936346786652291628, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -28491,7 +28491,7 @@ GameObject:
   m_Layer: 0
   m_Name: Trees
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: 3936346786652291628, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -29535,7 +29535,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BunnySpawner
   bunnyPrefab: {fileID: 7033197675657187687, guid: 369bc88027e9da74598f8581c9834c56, type: 3}
-  spawnInterval: 10
+  spawnInterval: 3
 --- !u!1001 &2083187285
 PrefabInstance:
   m_ObjectHideFlags: 0

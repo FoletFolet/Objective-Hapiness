@@ -58,6 +58,9 @@ public class BreakCollectible : MonoBehaviour
         //Le lapin peut recommencer à travailler
         GameObject bunny = GetComponent<MoveToCollectible>().assignedBunny;
         bunny.GetComponent<BunnyScript>().isWorking = false;
+
+        //Reprise de l'errance du lapin
+        bunny.GetComponent<BunnyWander>().enabled = true;
     }
 
     public void Timer()
