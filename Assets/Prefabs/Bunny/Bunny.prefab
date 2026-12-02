@@ -101,7 +101,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8698774580782557017}
-  - component: {fileID: 81643227762740340}
   - component: {fileID: 4268584556100756270}
   - component: {fileID: 3749876521972107305}
   - component: {fileID: 3060895154684296250}
@@ -129,18 +128,6 @@ Transform:
   - {fileID: 7391556218038556887}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &81643227762740340
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2956264765780279111}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 68e35435017a95440b57744f65ac2c93, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AgentController
 --- !u!65 &4268584556100756270
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -199,6 +186,7 @@ MonoBehaviour:
   agent: {fileID: 3749876521972107305}
   maxSpeed: 7
   bunnyTarget: {fileID: 0}
+  targetType: 
 --- !u!114 &5922138083260475788
 MonoBehaviour:
   m_ObjectHideFlags: 0
