@@ -29,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 4181365702611263318}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -24.595598, y: 0.000001480284, z: -33.591534}
+  m_LocalPosition: {x: 14.16, y: -0.0000003628079, z: 0.12}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -55,8 +55,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 3.2, y: 2.53, z: 3.2}
-  m_Center: {x: 0, y: -0.01, z: -0.13}
+  m_Size: {x: 3.2, y: 3.54, z: 3.2}
+  m_Center: {x: 0, y: 0.37, z: -0.13}
 --- !u!208 &2640858335507160075
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -67,11 +67,11 @@ NavMeshObstacle:
   m_Enabled: 1
   serializedVersion: 3
   m_Shape: 1
-  m_Extents: {x: 0.5, y: 1.34, z: 0.5}
+  m_Extents: {x: 1.6, y: 1.77, z: 1.6}
   m_MoveThreshold: 0.1
   m_Carve: 1
   m_CarveOnlyStationary: 1
-  m_Center: {x: 0, y: -0.01, z: -0.13}
+  m_Center: {x: 0, y: 0.37, z: -0.13}
   m_TimeToStationary: 0.5
 --- !u!114 &2612240026665520738
 MonoBehaviour:

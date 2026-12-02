@@ -15,4 +15,10 @@ public class BunnyScript : MonoBehaviour
     public bool isTired;
     public bool isHungry;
     public bool isWorking;
+
+    void Start()
+    {
+        job = (Jobs)Random.Range(0, 5);
+        GetComponent<BunnyAppearance>().ChangeJob((int)job);
+    }
 }
