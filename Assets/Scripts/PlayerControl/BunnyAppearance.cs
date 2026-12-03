@@ -1,3 +1,4 @@
+using UnityEditor.Rendering;
 using UnityEngine;
 
 public class BunnyAppearance : MonoBehaviour
@@ -50,6 +51,7 @@ public class BunnyAppearance : MonoBehaviour
         {
             // Bébé
             bodyImage.sprite = babyBody;
+            bodyImage.color = randomColor;
             eyesImage.sprite = babyEyes;
             mouthImage.sprite = pacifier;
             earsImage.sprite = null;
@@ -59,9 +61,11 @@ public class BunnyAppearance : MonoBehaviour
         {
             // Les 4 métiers
             bodyImage.sprite = coreBody;
+            bodyImage.color = randomColor;
             eyesImage.sprite = randomEyes;
             mouthImage.sprite = randomMouth;
             earsImage.sprite = earsList[job];
+            earsImage.color = randomColor;
             clothesImage.sprite = clothesList[job];
 
             // Le bûcheron n'a pas de bouche

@@ -84,7 +84,6 @@ public class Construction : MonoBehaviour
                 bunny.GetComponent<PlayerController>().bunnyTarget = gameObject;
                 bunny.GetComponent<PlayerController>().targetType = "Building";
                 bunny.GetComponent<PlayerController>().MoveToTarget();
-                Debug.Log(bunny.gameObject.name + " / " + availableBunnies.Count);
             }
         }
         //Si assez de macons travaillent, on incrémente le minuteur

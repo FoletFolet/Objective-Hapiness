@@ -1,9 +1,10 @@
-using UnityEngine.AI;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
+using UnityEngine.AI;
+using UnityEngine.InputSystem.XR;
 using UnityEngine.UI;
 
 public class BoucleGameplay : MonoBehaviour
@@ -80,21 +81,35 @@ public class BoucleGameplay : MonoBehaviour
         foreach (GameObject Bunny in ListBunny)
         {
             Bunny.GetComponent<BunnyScript>().isWorking = false;
+            Bunny.GetComponent<BunnyScript>().isStudying = false;
+            Bunny.GetComponent<PlayerController>().SetVisible(true);
+            Bunny.GetComponent<BunnyWander>().enabled = false;
             Bunny.GetComponent<PlayerController>().bunnyTarget = null;
             if (Bunny.GetComponent<BunnyScript>().job.ToString() != "Vagabond") Bunny.GetComponent<BunnyScript>().isTired = true;
         }
+
+        //empêche les lapins de continuer d'étudier
+        List<School> schools = GameObject.FindObjectsByType<School>().ToList();
+        foreach(School school in schools) school.StopAllCoroutines();
+
+        //empêche les lapins de continuer de prendre des ressources
+        List<BreakCollectible> BCs = GameObject.FindObjectsByType<BreakCollectible>().ToList();
+        foreach (BreakCollectible bc in BCs) bc.StopAllCoroutines();
     }
     public void GoToSleep()
     {
         //Envoie tout les lapins à la maison disponible la plus proche
         List<GameObject> ListBunnyOutside = GameObject.FindGameObjectsWithTag("Bunny").ToList();
-        List<House> Houses = FindObjectsByType<House>().ToList();
-        foreach (House House in Houses)
+        List<House> Houses = new List<House>();
+        foreach (House House in FindObjectsByType<House>().ToList())
         {
-            if (House.GetComponent<Construction>().enabled) Houses.Remove(House);
+            if (!House.GetComponent<Construction>().enabled) Houses.Add(House);
         }
         foreach (GameObject bunny in ListBunnyOutside)
         {
+            //Le vagabond ne va pas dormir
+            if (bunny.GetComponent<BunnyScript>().job.ToString() == "Vagabond") continue;
+
             //Crée une liste de toutes les maisons en le triant en fonction de la distance
             List<House> HouseList = Houses.OrderBy(h => (h.transform.position - bunny.transform.position).sqrMagnitude).ToList();
             foreach (House house in HouseList)
@@ -122,7 +137,7 @@ public class BoucleGameplay : MonoBehaviour
         ClockHand ClockHand = clockHand.GetComponent<ClockHand>();
         ClockHand.StartCoroutine(ClockHand.BasePos());
 
-        yield return null;
+        yield return new WaitForSeconds(0.2f);
 
         while (!bunnyHome())
         {
@@ -143,21 +158,32 @@ public class BoucleGameplay : MonoBehaviour
             if (breakCollectible.Cooldown > 0) breakCollectible.Timer();
         }
 
-        //Vide les maisons
+        
         House[] Houses = FindObjectsByType<House>();
-        foreach(House house in Houses) house.currentResidents.Clear();
+        foreach (House house in Houses)
+        {
+            //Pour tout les lapins dans une maison
+            foreach(GameObject bunny in house.currentResidents)
+            {
+                //Ne change pas les composants du lapin si celui ci est mort
+                if (bunny == null) continue;
+
+                //Les lapins ne sont plus fatigués
+                bunny.GetComponent<BunnyScript>().isTired = false;
+                //Rend le bunny invisible et intengible
+                bunny.GetComponent<PlayerController>().SetVisible(true);
+                //Supprime la cible du bunny
+                bunny.GetComponent<PlayerController>().bunnyTarget = null;
+                bunny.GetComponent<PlayerController>().targetType = null;
+                //Le lapin peut de nouveau gambader
+                bunny.GetComponent<BunnyWander>().enabled = true;
+            }
+            //Vide les maisons
+            house.currentResidents.Clear();
+        }
 
         //Supprime la cible du bunny
         GameObject[] bunnies = GameObject.FindGameObjectsWithTag("Bunny");
-        //Rend le bunny invisible et intengible
-        foreach (GameObject bunny in bunnies)
-        {
-            bunny.GetComponent<PlayerController>().bunnyTarget = null;
-            bunny.GetComponent<BunnyScript>().isTired = false;
-            bunny.GetComponentInChildren<SpriteRenderer>().enabled = true;
-            bunny.GetComponent<Collider>().enabled = true;
-            bunny.GetComponent<NavMeshAgent>().enabled = true;
-        }
 
         totalDayPassed++;
         dayTime = totalDayTime;
@@ -167,16 +193,21 @@ public class BoucleGameplay : MonoBehaviour
         ClockHand.StartCoroutine(ClockHand.Rotate());
     }
 
+
+    //Renvoie true si tout les lapins qui ne sont pas vagabonds sont dans une maison
     public bool bunnyHome()
     {
         GameObject[] bunnies = GameObject.FindGameObjectsWithTag("Bunny");
 
         foreach(GameObject bunny in bunnies)
         {
+            //Si le lapin est un vagabond
             if (bunny.GetComponent<BunnyScript>().job.ToString() == "Vagabond") continue;
+            //Si le lapin n'a pas trouvé de maison
+            if (bunny.GetComponent<PlayerController>().bunnyTarget == null) continue;
 
             NavMeshAgent agent = bunny.GetComponent<NavMeshAgent>();
-            if (!agent.enabled || agent == null) continue;
+            if (agent == null || !agent.enabled) continue;
             if (agent.pathPending) return false;
             if (agent.remainingDistance > agent.stoppingDistance) return false;
         }

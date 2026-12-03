@@ -41,13 +41,13 @@ public class BreakCollectible : MonoBehaviour
         switch (ressource)
         {
             case ressources.Wood:
-                Ressources.wood += ressourceQuantity;
+                Ressources.addWood(ressourceQuantity);
                 break;
             case ressources.Stone:
-                Ressources.stone += ressourceQuantity;
+                Ressources.addStone(ressourceQuantity);
                 break;
             case ressources.Food:
-                Ressources.food += ressourceQuantity;
+                Ressources.addFood(ressourceQuantity);
                 break;
         }
         //Rendre l'objet invisible et non interragissable

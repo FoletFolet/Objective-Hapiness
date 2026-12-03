@@ -15,7 +15,8 @@ public class BunnyWander : MonoBehaviour
 
     void Update()
     {
-        timer += Time.deltaTime;
+        //Ne peut bouger que si il n'est pas en train de travailler
+        if (!GetComponent<BunnyScript>().isWorking) timer += Time.deltaTime * BoucleGameplay.speedMult;
 
         //Temps est écoulé > nouvelle destination au hasard
         if (timer >= waitTime)
@@ -25,7 +26,7 @@ public class BunnyWander : MonoBehaviour
 
             Vector3 point = transform.position + Random.insideUnitSphere * radius;
             NavMeshHit hit;
-            if (NavMesh.SamplePosition(point, out hit, radius, NavMesh.AllAreas))
+            if (NavMesh.SamplePosition(point, out hit, radius, NavMesh.AllAreas) && agent.enabled)
             {
                 agent.SetDestination(hit.position);
             }

@@ -27,7 +27,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2080134962104512295}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -28.09, y: 0.00000066212215, z: -0.51}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
@@ -86,7 +86,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Construction
   building: 0
   construction: {fileID: 21300000, guid: ce39d9fc5b476354a8165dd12c894f79, type: 3}
-  BaseImage: {fileID: 21300000, guid: 0a4c0e0b9769f6a40b92a1df54eabed2, type: 3}
+  BaseImage: {fileID: 21300000, guid: ac0bce464d641eb45b5a569c7f0de373, type: 3}
   constructionTime: 45
   chrono: 0
   built: 0

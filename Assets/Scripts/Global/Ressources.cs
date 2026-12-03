@@ -1,27 +1,68 @@
 using System;
+using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Ressources : MonoBehaviour
 {
     public static int wood;
     public static int stone;
     public static int food;
+    public static int prosperity;
 
     public int baseWood;
     public int baseStone;
     public int baseFood;
 
-    //Nombre de base de chaques ressources
+    private static ProsperitySlider prosperitySlider;
+    private static RessourceText woodText;
+    private static RessourceText stoneText;
+    private static RessourceText foodText;
+
     private void Awake()
     {
+        //Nombre de base de chaques ressources
         wood = baseWood;
         stone = baseStone;
         food = baseFood;
+
+        prosperitySlider = GameObject.Find("Hapiness_Slider").GetComponent<ProsperitySlider>();
+        woodText = GameObject.Find("WoodText").GetComponent<RessourceText>();
+        stoneText = GameObject.Find("StoneText").GetComponent<RessourceText>();
+        foodText = GameObject.Find("FoodText").GetComponent<RessourceText>();
     }
 
     //Fonction qui donne à manger aux lapins
     public static void eat()
     {
         food -= Math.Min(GameObject.FindGameObjectsWithTag("Bunny").Length,food);
+    }
+
+    public static void addWood(int value)
+    {
+        wood += value;
+        wood = math.max(wood, 0);
+        woodText.setValue();
+    }
+
+    public static void addStone(int value)
+    {
+        stone += value;
+        stone = math.max(stone, 0);
+        stoneText.setValue();
+    }
+
+    public static void addFood(int value)
+    {
+        food += value;
+        food = math.max(food, 0);
+        foodText.setValue();
+    }
+
+    public static void addProsperity(int value)
+    {
+        prosperity += value;
+        prosperity = math.max(prosperity, 0);
+        prosperitySlider.setValue();
     }
 }

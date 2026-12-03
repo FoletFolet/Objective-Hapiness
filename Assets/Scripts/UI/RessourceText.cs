@@ -14,10 +14,10 @@ public class RessourceText : MonoBehaviour
     private void Awake()
     {
         text = GetComponent<TMP_Text>();
+        setValue();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void setValue()
     {
         switch (ressource)
         {

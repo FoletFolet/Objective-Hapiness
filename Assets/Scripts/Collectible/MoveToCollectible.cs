@@ -17,12 +17,12 @@ public class MoveToCollectible : MonoBehaviour
     private void OnMouseDown()
     {
         GameObject[] totalBunnies = GameObject.FindGameObjectsWithTag("Bunny");
-        //Liste des lapins qui ont le rôle attendu, qui ne travaillent pas et qui ne sont pas fatigués
+        //Liste des lapins qui ont le rôle attendu, qui ne travaillent pas, n'étudient et qui ne sont pas fatigués
         List<GameObject> availableBunnies = new List<GameObject>();
         foreach (GameObject bunny in totalBunnies)
         {
             BunnyScript bunnyScript = bunny.GetComponent<BunnyScript>();
-            if (!bunnyScript.isWorking && bunnyScript.job.ToString() == job.ToString() && !bunnyScript.isTired)
+            if (!bunnyScript.isWorking && !bunnyScript.isStudying && bunnyScript.job.ToString() == job.ToString() && !bunnyScript.isTired)
             {
                 availableBunnies.Add(bunny);
             }
