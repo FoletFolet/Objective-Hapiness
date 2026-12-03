@@ -2,18 +2,18 @@ using UnityEngine;
 
 public class CameraZoom : MonoBehaviour
 {
-    private float zoom;
-    private float zoomMultiplier = 4f;
-    private float minZoom = 2f;
-    private float maxZoom = 8f;
-    private float velocity = 0f;
-    private float smoothTime = 0.25f;
+    public float zoom;
+    [SerializeField] private float zoomMultiplier = 4f;
+    [SerializeField] private float minZoom;
+    [SerializeField] private float maxZoom;
+    [SerializeField] private float velocity;
+    [SerializeField] private float smoothTime = 0.02f;
 
     [SerializeField] private Camera cam;
 
     private void Start()
     {
-        zoom = cam.orthographicSize;
+        zoom = cam.fieldOfView;
     }
 
     private void Update()
@@ -21,6 +21,6 @@ public class CameraZoom : MonoBehaviour
         float scroll = Input.GetAxis("Mouse ScrollWheel");
         zoom -= scroll * zoomMultiplier;
         zoom = Mathf.Clamp(zoom, minZoom, maxZoom);
-        cam.orthographicSize = Mathf.SmoothDamp(cam.orthographicSize, zoom, ref velocity, smoothTime);
+        cam.fieldOfView = Mathf.SmoothDamp(cam.fieldOfView, zoom, ref velocity, smoothTime);
     }
 }
