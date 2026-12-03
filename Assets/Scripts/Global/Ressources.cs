@@ -62,7 +62,7 @@ public class Ressources : MonoBehaviour
     public static void addProsperity(int value)
     {
         prosperity += value;
-        prosperity = math.max(prosperity, 0);
+        prosperity = Math.Clamp(prosperity,0, 100);
         prosperitySlider.setValue();
     }
 }

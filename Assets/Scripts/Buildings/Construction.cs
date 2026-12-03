@@ -24,6 +24,8 @@ public class Construction : MonoBehaviour
     public bool built;
     public List<GameObject> workingBunnies;
     public int neededBunnies;
+
+    [SerializeField] private int prosperityBuild;
     private ToggleGroup toggleGroup;
 
     private void Awake()
@@ -53,6 +55,7 @@ public class Construction : MonoBehaviour
                 build = GameObject.Find("House_Icon");
                 break;
         }
+        Debug.Log(build.GetComponent<BuildableToggle>().macons);
         neededBunnies = build.GetComponent<BuildableToggle>().macons;
     }
     // Update is called once per frame
@@ -77,13 +80,16 @@ public class Construction : MonoBehaviour
 
             for (int i = 0; i < availableBunnies.Count; i++)
             {
+                //Arrête le for si on a assez de Lapins
+                if (workingBunnies.Count >= neededBunnies) break;
                 GameObject bunny = availableBunnies[i];
                 BunnyScript bunnyScript = bunny.GetComponent<BunnyScript>();
+                PlayerController playerController = bunny.GetComponent<PlayerController>();
                 workingBunnies.Add(bunny);
                 bunnyScript.isWorking = true;
-                bunny.GetComponent<PlayerController>().bunnyTarget = gameObject;
-                bunny.GetComponent<PlayerController>().targetType = "Building";
-                bunny.GetComponent<PlayerController>().MoveToTarget();
+                playerController.bunnyTarget = gameObject;
+                playerController.targetType = "Construction";
+                playerController.MoveToTarget();
             }
         }
         //Si assez de macons travaillent, on incrémente le minuteur
@@ -125,6 +131,8 @@ public class Construction : MonoBehaviour
     public void ConstructionFinished()
     {
         built = true;
+        //Donne de la prosperité
+        Ressources.addProsperity(prosperityBuild);
         spriteRenderer.sprite = BaseImage;
         //Active les autres scripts du batiment
         MonoBehaviour[] scripts = gameObject.GetComponents<MonoBehaviour>();
@@ -135,6 +143,7 @@ public class Construction : MonoBehaviour
                 script.enabled = false;
                 continue;
             }
+            //
             script.enabled = true;
         }
 

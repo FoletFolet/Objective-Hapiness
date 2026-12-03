@@ -21,6 +21,9 @@ public class BoucleGameplay : MonoBehaviour
     public static string dayState;
     public Image clockHand;
     public static float dayTime;
+
+    [SerializeField] private int prosperityDie;
+    [SerializeField] private int prosperityTired;
     void Awake()
     {
         totalDayTime = _totalDayTime;
@@ -64,6 +67,9 @@ public class BoucleGameplay : MonoBehaviour
                 indexDead.Add(currentDead);
                 //Tue le lapin
                 Destroy(ListBunny[currentDead]);
+
+                //MinusProsperity
+                Ressources.addProsperity(prosperityDie);
             }
             RabbitText rbitText = rabbitText.GetComponent<RabbitText>();
             rbitText.UpdateText(ListBunny.Length - indexDead.Count);
@@ -204,7 +210,11 @@ public class BoucleGameplay : MonoBehaviour
             //Si le lapin est un vagabond
             if (bunny.GetComponent<BunnyScript>().job.ToString() == "Vagabond") continue;
             //Si le lapin n'a pas trouvé de maison
-            if (bunny.GetComponent<PlayerController>().bunnyTarget == null) continue;
+            if (bunny.GetComponent<PlayerController>().bunnyTarget == null)
+            {
+                Ressources.addProsperity(prosperityTired);
+                continue;
+            }
 
             NavMeshAgent agent = bunny.GetComponent<NavMeshAgent>();
             if (agent == null || !agent.enabled) continue;

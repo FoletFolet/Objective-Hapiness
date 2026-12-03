@@ -85,7 +85,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 360c249a7c1b4a64291b41fc51462638, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Construction
-  building: 0
+  building: 1
   construction: {fileID: 21300000, guid: ce39d9fc5b476354a8165dd12c894f79, type: 3}
   BaseImage: {fileID: 21300000, guid: a39d849861d595e45808f373c88a9a85, type: 3}
   constructionTime: 30
@@ -93,6 +93,7 @@ MonoBehaviour:
   built: 0
   workingBunnies: []
   neededBunnies: 0
+  prosperityBuild: 0
 --- !u!114 &2391364903912191334
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -84,7 +84,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 360c249a7c1b4a64291b41fc51462638, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Construction
-  building: 0
+  building: 3
   construction: {fileID: 21300000, guid: ce39d9fc5b476354a8165dd12c894f79, type: 3}
   BaseImage: {fileID: 21300000, guid: 0c380cefa3205914e9916ca28aa63cea, type: 3}
   constructionTime: 90
@@ -92,6 +92,7 @@ MonoBehaviour:
   built: 0
   workingBunnies: []
   neededBunnies: 0
+  prosperityBuild: 7
 --- !u!1 &1658390212879467833
 GameObject:
   m_ObjectHideFlags: 0
