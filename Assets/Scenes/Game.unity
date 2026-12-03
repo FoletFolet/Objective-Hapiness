@@ -1763,7 +1763,7 @@ Camera:
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60.000004
-  orthographic: 1
+  orthographic: 0
   orthographic size: 5
   m_Depth: -1
   m_CullingMask:
@@ -1792,6 +1792,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ddf6bb22083fd54a904adb3ecf1abe1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraZoom
+  zoom: 40
+  zoomMultiplier: 4
+  minZoom: 30
+  maxZoom: 60
+  velocity: 2
+  smoothTime: 0.02
   cam: {fileID: 116921898}
 --- !u!1001 &120326085
 PrefabInstance:
@@ -4447,7 +4453,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraScript
   edgeSize: 120
-  movementSpeed: 0.03
+  movementSpeed: 0
+  cam: {fileID: 116921898}
 --- !u!4 &306716619
 Transform:
   m_ObjectHideFlags: 0
@@ -32682,6 +32689,8 @@ MonoBehaviour:
   dayText: {fileID: 1290903753}
   rabbitText: {fileID: 645253822}
   clockHand: {fileID: 1706046392}
+  prosperityDie: 0
+  prosperityTired: 0
 --- !u!4 &2064577388
 Transform:
   m_ObjectHideFlags: 0
