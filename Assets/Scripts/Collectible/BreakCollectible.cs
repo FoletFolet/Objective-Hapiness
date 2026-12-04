@@ -8,6 +8,7 @@ public class BreakCollectible : MonoBehaviour
     public int ressourceQuantity;
     public int baseCooldown;
     public int Cooldown;
+    AudioSource breakingTree; 
     public enum ressources
     {
         Wood,
@@ -22,6 +23,9 @@ public class BreakCollectible : MonoBehaviour
     {
         smoke = transform.Find("Smoke").gameObject;
         smoke.SetActive(false);
+
+        //On prend l'audiosource
+        breakingTree = GetComponent<AudioSource>();
     }
     public void StartBreaking()
     {
@@ -31,6 +35,10 @@ public class BreakCollectible : MonoBehaviour
     public IEnumerator BreakTimer()
     {
         smoke.SetActive(true);
+
+        //Le son joue si l'arbre est en train d'être cassé
+        if (breakingTree != null) breakingTree.Play();
+
         float chrono = 0;
         while (chrono < timeDestroy)
         {
@@ -46,6 +54,9 @@ public class BreakCollectible : MonoBehaviour
     public void Break()
     {
         smoke.SetActive(false);
+
+        //Le son ne joue plus quand l'arbre n'est plus en train de se casser
+        if (breakingTree != null) breakingTree.Stop();
 
         //Ajouter à nos ressources
         switch (ressource)
