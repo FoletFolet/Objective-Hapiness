@@ -57447,14 +57447,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoucleGameplay
   Sun: {fileID: 1410185229}
   baseSpeedMult: 1
-  _totalDayTime: 90
+  _totalDayTime: 100
   dayText: {fileID: 277961157}
   rabbitText: {fileID: 1505744001}
   clockHand: {fileID: 366917728}
-  prosperityDie: -5
+  prosperityDie: -1
   prosperityTired: -1
-  prosperityAllEat: 2
-  foodFarm: 5
+  prosperityAllEat: 7
+  foodFarm: 12
   overFood: 1
   overBunny: 1
 --- !u!4 &2064577388
