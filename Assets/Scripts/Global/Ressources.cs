@@ -19,6 +19,11 @@ public class Ressources : MonoBehaviour
     private static RessourceText stoneText;
     private static RessourceText foodText;
 
+    private static GameObject panel;
+    private void Awake()
+    {
+        panel = GameObject.Find("Panel_End");
+    }
     private void Start()
     {
         //Nombre de base de chaques ressources
@@ -64,5 +69,10 @@ public class Ressources : MonoBehaviour
         prosperity += value;
         prosperity = Math.Clamp(prosperity,0, 100);
         prosperitySlider.setValue();
+        if (prosperity ==  100)
+        {
+            panel.SetActive(true);
+            panel.GetComponent<Panel_End>().setText(true);
+        }
     }
 }

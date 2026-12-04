@@ -25,8 +25,10 @@ public class BuildableToggle : MonoBehaviour
     public int upgradeFood;
     public int food;
     public int macons;
+    private GameObject cancelButton;
     void Awake()
     {
+        cancelButton = GameObject.Find("CancelBuild");
         toggle = GetComponent<Toggle>();
         toggle.onValueChanged.AddListener(checkIfOn); 
     }
@@ -50,6 +52,7 @@ public class BuildableToggle : MonoBehaviour
             //Si on a assez de lapin disponibles, on peut placer le batiment
             if (availableBunnies.Count >= macons)
             {
+                cancelButton.SetActive(true);
                 PointerScript pointerScript = Pointer.GetComponent<PointerScript>();
                 pointerScript.UpdateBuilding(buildable.ToString());
             }

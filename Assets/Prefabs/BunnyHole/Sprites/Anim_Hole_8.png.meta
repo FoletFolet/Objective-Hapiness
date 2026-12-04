@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 0ea92d2916f289f4387acfb5789695c9
+guid: ebb4de219e4265141ad9216b16b2ce77
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7338753807784810373
-    second: UI_Icon_Pause_0
+      213: -115824279525279853
+    second: Anim_Hole_8_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -128,13 +128,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: UI_Icon_Pause_0
+      name: Anim_Hole_8_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1450
-        height: 800
+        width: 1920
+        height: 1080
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -143,8 +143,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b78e0f05b42872a90800000000000000
-      internalID: -7338753807784810373
+      spriteID: 397b7827e62846ef0800000000000000
+      internalID: -115824279525279853
       vertices: []
       indices: 
       edges: []
@@ -163,7 +163,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      UI_Icon_Pause_0: -7338753807784810373
+      Anim_Hole_8_0: -115824279525279853
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
