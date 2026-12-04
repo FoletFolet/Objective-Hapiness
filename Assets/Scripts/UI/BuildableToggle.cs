@@ -18,21 +18,15 @@ public class BuildableToggle : MonoBehaviour
     public buildables buildable;
     public GameObject Pointer;
     private Toggle toggle;
-    public int baseWood;
     public int upgradeWood;
-    private int wood;
-    public int baseStone;
+    public int wood;
     public int upgradeStone;
-    private int stone;
-    public int baseFood;
+    public int stone;
     public int upgradeFood;
-    private int food;
+    public int food;
     public int macons;
     void Awake()
     {
-        wood = baseWood;
-        stone = baseStone;
-        food = baseFood;
         toggle = GetComponent<Toggle>();
         toggle.onValueChanged.AddListener(checkIfOn); 
     }

@@ -11,9 +11,13 @@ public class RessourceText : MonoBehaviour
     }
     public ressources ressource;
     private TMP_Text text;
-    private void Start()
+    private void Awake()
     {
         text = GetComponent<TMP_Text>();
+    }
+
+    private void Start()
+    {
         setValue();
     }
 

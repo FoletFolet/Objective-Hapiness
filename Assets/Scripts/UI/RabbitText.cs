@@ -7,7 +7,7 @@ using UnityEngine;
 
 public class RabbitText : MonoBehaviour
 {
-    public TMP_Text text;
+    private TMP_Text text;
     private enum jobs
     {
         Bucheron,
@@ -27,23 +27,43 @@ public class RabbitText : MonoBehaviour
     public void UpdateText()
     {
         List<GameObject> bunnies = GameObject.FindGameObjectsWithTag("Bunny").ToList();
+        List<GameObject> OKbunnies = new List<GameObject>();
         switch (job)
         {
             case jobs.Bucheron:
                 foreach (GameObject bunny in bunnies)
                 {
-                    if (bunny.GetComponent<BunnyScript>().job.ToString() != "Bucheron") bunnies.Remove(bunny);
+                    if (bunny.GetComponent<BunnyScript>().job.ToString() == "Bucheron") OKbunnies.Add(bunny);
                 }
                 break;
             case jobs.Mineur:
+                foreach (GameObject bunny in bunnies)
+                {
+                    if (bunny.GetComponent<BunnyScript>().job.ToString() == "Mineur") OKbunnies.Add(bunny);
+                }
                 break;
             case jobs.Cueilleur:
+                foreach (GameObject bunny in bunnies)
+                {
+                    if (bunny.GetComponent<BunnyScript>().job.ToString() == "Cueilleur") OKbunnies.Add(bunny);
+                }
                 break;
             case jobs.Macon:
+                foreach (GameObject bunny in bunnies)
+                {
+                    if (bunny.GetComponent<BunnyScript>().job.ToString() == "Macon") OKbunnies.Add(bunny);
+                }
                 break;
             case jobs.Vagabond:
+                foreach (GameObject bunny in bunnies)
+                {
+                    if (bunny.GetComponent<BunnyScript>().job.ToString() == "Vagabond") OKbunnies.Add(bunny);
+                }
+                break;
+            case jobs.Tout:
+                OKbunnies = bunnies;
                 break;
         }
-        text.text = bunnies.ToString();
+        text.text = OKbunnies.Count.ToString();
     }
 }

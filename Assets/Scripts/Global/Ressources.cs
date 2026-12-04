@@ -19,7 +19,7 @@ public class Ressources : MonoBehaviour
     private static RessourceText stoneText;
     private static RessourceText foodText;
 
-    private void Awake()
+    private void Start()
     {
         //Nombre de base de chaques ressources
         wood = baseWood;

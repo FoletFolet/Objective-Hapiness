@@ -9,10 +9,10 @@ using UnityEngine.UI;
 public class School : MonoBehaviour
 {
     public int learnTime;
-    private GameObject panel;
-    GameObject school_People_TG;
-    GameObject textSchool2;
-    GameObject Arrow;
+    private static GameObject panel;
+    private static GameObject school_People_TG;
+    private static GameObject textSchool2;
+    private static GameObject Arrow;
 
     private void Start()
     {
@@ -21,10 +21,13 @@ public class School : MonoBehaviour
 
     private void Awake()
     {
-        panel = GameObject.Find("Panel_School");
-        school_People_TG = GameObject.Find("School_People_TG");
-        textSchool2 = GameObject.Find("Text School2");
-        Arrow = GameObject.Find("SchoolArrow");
+        if (panel == null)
+        {
+            panel = GameObject.Find("Panel_School");
+            school_People_TG = GameObject.Find("School_People_TG");
+            textSchool2 = GameObject.Find("Text School2");
+            Arrow = GameObject.Find("SchoolArrow");
+        }
     }
     private void OnMouseDown()
     {   
@@ -77,5 +80,9 @@ public class School : MonoBehaviour
         bunnyAppearance.ChangeJob((int)bunnyScript.job);
         //Rend le lapin visible
         bunny.GetComponent<PlayerController>().SetVisible(true);
+
+        //Met à jour les textes lapins
+        List<RabbitText> bunnyText = GameObject.FindObjectsByType<RabbitText>().ToList();
+        foreach (RabbitText rabbitText in bunnyText) rabbitText.UpdateText();
     }
 }
