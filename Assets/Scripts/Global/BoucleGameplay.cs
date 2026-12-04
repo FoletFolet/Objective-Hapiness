@@ -23,6 +23,9 @@ public class BoucleGameplay : MonoBehaviour
     public static string dayState;
     public Image clockHand;
     public static float dayTime;
+    private bool endGame;
+    private bool win;
+    private GameObject endPanel;
 
     [SerializeField] private int prosperityDie;
     [SerializeField] private int prosperityTired;
@@ -32,6 +35,7 @@ public class BoucleGameplay : MonoBehaviour
     [SerializeField] private int overBunny;
     void Awake()
     {
+        endPanel = GameObject.Find("Panel_End");
         totalDayTime = _totalDayTime;
         dayTime = totalDayTime;
         ClockHand ClockHand = clockHand.GetComponent<ClockHand>();
@@ -106,6 +110,12 @@ public class BoucleGameplay : MonoBehaviour
             playerController.bunnyTarget = null;
             Bunny.GetComponent<BunnyWander>().enabled = false;
             if (bunnyScript.job.ToString() != "Vagabond") bunnyScript.isTired = true;
+
+            List<GameObject> collectibles = GameObject.FindGameObjectsWithTag("Collectible").ToList();
+            foreach(GameObject collectible in collectibles)
+            {
+                collectible.transform.Find("Smoke").gameObject.SetActive(false);
+            }
         }
 
         //empêche les lapins de continuer d'étudier
@@ -238,12 +248,34 @@ public class BoucleGameplay : MonoBehaviour
         //Si le joueur a plus de 40 lapins, +1 prosperité
         if (GameObject.FindGameObjectsWithTag("Bunny").Length > 40) Ressources.addProsperity(overBunny);
 
-        totalDayPassed++;
-        dayTime = totalDayTime;
-        dayState = "Jour";
-        //Mise à jour du texte dayText
-        dayText.GetComponent<DayText>().UpdateText();
-        ClockHand.StartCoroutine(ClockHand.Rotate());
+        //Check si c'est la fin de la partie
+        if (bunnies.Length == 0)
+        {
+            endGame = true;
+            win = false;
+        }
+        if (Ressources.prosperity == 100)
+        {
+            endGame = true;
+            win = true;
+        }
+
+
+        //Si la partie n'est pas finie
+        if (!endGame)
+        {
+            totalDayPassed++;
+            dayTime = totalDayTime;
+            dayState = "Jour";
+            //Mise à jour du texte dayText
+            dayText.GetComponent<DayText>().UpdateText();
+            ClockHand.StartCoroutine(ClockHand.Rotate());
+        }
+        else
+        {
+            endPanel.SetActive(true);
+            endPanel.GetComponent<Panel_End>().setText(win);
+        }
     }
 
 

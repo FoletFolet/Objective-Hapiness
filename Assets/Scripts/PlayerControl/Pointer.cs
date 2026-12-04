@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
@@ -11,6 +13,8 @@ public class PointerScript : MonoBehaviour
     public GameObject Library;
     public GameObject Museum;
     public ToggleGroup toggleGroupBuild;
+    public GameObject childBuild;
+
     void Start()
     {
         inputManager = GameObject.FindGameObjectWithTag("GameController").GetComponent<InputManager>();
@@ -20,20 +24,28 @@ public class PointerScript : MonoBehaviour
     {
         Vector3 mousePosition = inputManager.GetMousePos();
         transform.position = mousePosition;
-        if (Input.GetMouseButtonDown(0))
-        {
-            Collider[] colliders = Physics.OverlapSphere(transform.position, 0.1f);
-            foreach (Collider col in colliders)
-            {
-                if (col.gameObject.name == "ConstructibleZone")
-                {
-                    foreach (Transform child in transform)
-                    {
-                        if (child.tag == "Builds") PlaceBuild(child.gameObject);
-                    }
-                }
-            }
 
+        Collider[] colliders = Physics.OverlapSphere(transform.position, 0.1f);
+        foreach (Transform child in transform)
+        {
+            if (child.tag == "Builds")
+            {
+                SpriteRenderer spriteRenderer = child.GetComponentInChildren<SpriteRenderer>();
+                foreach (Collider col in colliders)
+                {
+                    if (col.gameObject.name == "ConstructibleZone")
+                    {
+                        spriteRenderer.color = Color.green;
+
+                        if (Input.GetMouseButtonDown(0))
+                        {
+                            StartCoroutine(placeCheck(child.gameObject));
+                        }
+                    }
+                    else spriteRenderer.color = Color.red;
+                }
+
+            }
         }
     }
 
@@ -85,5 +97,13 @@ public class PointerScript : MonoBehaviour
         BuildableToggleGroup buildableToggleGroup = toggleGroupBuild.GetComponent<BuildableToggleGroup>();
         buildableToggleGroup.setOff();
 
+    }
+
+    private IEnumerator placeCheck(GameObject child)
+    {
+        yield return new WaitForSeconds(0.3f);
+        GameObject.Find("BuildabeToggleGroup").GetComponent<ToggleGroup>().ActiveToggles().FirstOrDefault().isOn = false;
+        GameObject.Find("CancelBuild").SetActive(false);
+        if (child != null || child.GetComponentInParent<PointerScript>().gameObject.name == "Pointer") PlaceBuild(child.gameObject);
     }
 }
