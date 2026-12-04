@@ -12,6 +12,7 @@ public class School : MonoBehaviour
     private GameObject panel;
     GameObject school_People_TG;
     GameObject textSchool2;
+    GameObject Arrow;
 
     private void Start()
     {
@@ -23,6 +24,7 @@ public class School : MonoBehaviour
         panel = GameObject.Find("Panel_School");
         school_People_TG = GameObject.Find("School_People_TG");
         textSchool2 = GameObject.Find("Text School2");
+        Arrow = GameObject.Find("SchoolArrow");
     }
     private void OnMouseDown()
     {   
@@ -31,11 +33,13 @@ public class School : MonoBehaviour
         {
             school_People_TG.SetActive(true);
             textSchool2.SetActive(false);
+            Arrow.SetActive(true);
         }
         else
         {
             school_People_TG.SetActive(false);
             textSchool2.SetActive(true);
+            Arrow.SetActive(false);
         }
     }
 
@@ -66,8 +70,11 @@ public class School : MonoBehaviour
         BunnyScript bunnyScript = bunny.GetComponent<BunnyScript>();
         bunnyScript.isStudying = false;
         bunnyScript.job = (BunnyScript.Jobs)Enum.Parse(typeof(BunnyScript.Jobs), bunnyScript.futureJob);
+
         //Change l'apparence du Lapin
-        bunny.GetComponent<BunnyAppearance>().ChangeJob((int)bunnyScript.job);
+        BunnyAppearance bunnyAppearance = bunny.GetComponent<BunnyAppearance>();
+        bunnyAppearance.UpdateName();
+        bunnyAppearance.ChangeJob((int)bunnyScript.job);
         //Rend le lapin visible
         bunny.GetComponent<PlayerController>().SetVisible(true);
     }

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 128400489596318914}
   - component: {fileID: 184781907934253928}
   - component: {fileID: 3949168116309019782}
+  - component: {fileID: 6206625633045404663}
   m_Layer: 0
   m_Name: Farm
   m_TagString: Builds
@@ -92,6 +93,19 @@ MonoBehaviour:
   built: 0
   workingBunnies: []
   neededBunnies: 0
+  prosperityBuild: 0
+--- !u!114 &6206625633045404663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2080134962104512295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1c03ad9a881f48478216c5f2b305ade, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Farm
 --- !u!1 &3617292227654334486
 GameObject:
   m_ObjectHideFlags: 0

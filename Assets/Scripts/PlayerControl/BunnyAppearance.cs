@@ -15,6 +15,13 @@ public class BunnyAppearance : MonoBehaviour
     public Sprite[] earsList;
     public Sprite[] clothesList;
 
+    //Liste des noms
+    public string[] nameList;
+    public string[] lumberList;
+    public string[] minerList;
+    public string[] foodList;
+    public string[] masonList;
+
     // Corps commun aux 4 métiers
     public Sprite coreBody;
 
@@ -31,6 +38,7 @@ public class BunnyAppearance : MonoBehaviour
     Sprite randomEyes;
     Sprite randomMouth;
     Color randomColor;
+    string randomName;
 
     void Awake()
     {
@@ -38,6 +46,9 @@ public class BunnyAppearance : MonoBehaviour
         randomEyes = eyesList[Random.Range(0, eyesList.Length)];
         randomMouth = mouthList[Random.Range(0, mouthList.Length)];
         randomColor = colorList[Random.Range(0, colorList.Length)];
+        randomName = nameList[Random.Range(0, nameList.Length)];
+        GetComponent<BunnyScript>().bunnyName = randomName;
+        GetComponent<ShowName>().setText();
     }
 
     public void ChangeJob(int job)
@@ -70,5 +81,28 @@ public class BunnyAppearance : MonoBehaviour
                 mouthImage.sprite = null;
             }
         }
+    }
+
+    public void UpdateName()
+    {
+        string job = GetComponent<BunnyScript>().job.ToString();
+        BunnyScript bunnyScript = GetComponent<BunnyScript>();
+        switch (job)
+        {
+            case "Bucheron":
+                bunnyScript.bunnyName = randomName + " " + lumberList[Random.Range(0, lumberList.Length)];
+                break;
+            case "Mineur":
+                bunnyScript.bunnyName = randomName + " " + minerList[Random.Range(0, minerList.Length)];
+                break;
+            case "Cueilleur":
+                bunnyScript.bunnyName = randomName + " " + foodList[Random.Range(0, foodList.Length)];
+                break;
+            case "Macon":
+                bunnyScript.bunnyName = randomName + " " + masonList[Random.Range(0, masonList.Length)];
+                break;
+        }
+
+        GetComponent<ShowName>().setText();
     }
 }

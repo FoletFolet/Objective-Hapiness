@@ -65,9 +65,9 @@ public class BuildableToggle : MonoBehaviour
     public void UseRessources()
     {
         //Enlève les ressources du joueur
-        Ressources.wood -= wood;
-        Ressources.stone -= stone;
-        Ressources.food -= food;
+        Ressources.addWood(-wood);
+        Ressources.addStone(-stone);
+        Ressources.addFood(-food);
         //Ajoute du prix pour les prochain builds
         wood += upgradeWood;
         stone += upgradeStone;

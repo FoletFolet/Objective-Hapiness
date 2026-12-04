@@ -26,7 +26,7 @@ public class Ressources : MonoBehaviour
         stone = baseStone;
         food = baseFood;
 
-        prosperitySlider = GameObject.Find("Hapiness_Slider").GetComponent<ProsperitySlider>();
+        prosperitySlider = GameObject.FindAnyObjectByType<ProsperitySlider>();
         woodText = GameObject.Find("WoodText").GetComponent<RessourceText>();
         stoneText = GameObject.Find("StoneText").GetComponent<RessourceText>();
         foodText = GameObject.Find("FoodText").GetComponent<RessourceText>();
@@ -35,7 +35,7 @@ public class Ressources : MonoBehaviour
     //Fonction qui donne à manger aux lapins
     public static void eat()
     {
-        food -= Math.Min(GameObject.FindGameObjectsWithTag("Bunny").Length,food);
+        addFood(-math.min(GameObject.FindGameObjectsWithTag("Bunny").Length, food));  
     }
 
     public static void addWood(int value)

@@ -10,9 +10,11 @@ public class BunnyScript : MonoBehaviour
         Macon,
         Vagabond
     }
+    public string bunnyName;
     public Jobs job;
     public string futureJob;
     public int age;
+    public int ageDeath;
     public bool isTired;
     public bool isHungry;
     public bool isWorking;

@@ -55,7 +55,6 @@ public class Construction : MonoBehaviour
                 build = GameObject.Find("House_Icon");
                 break;
         }
-        Debug.Log(build.GetComponent<BuildableToggle>().macons);
         neededBunnies = build.GetComponent<BuildableToggle>().macons;
     }
     // Update is called once per frame

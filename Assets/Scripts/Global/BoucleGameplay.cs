@@ -24,6 +24,10 @@ public class BoucleGameplay : MonoBehaviour
 
     [SerializeField] private int prosperityDie;
     [SerializeField] private int prosperityTired;
+    [SerializeField] private int prosperityAllEat;
+    [SerializeField] private int foodFarm;
+    [SerializeField] private int overFood;
+    [SerializeField] private int overBunny;
     void Awake()
     {
         totalDayTime = _totalDayTime;
@@ -71,10 +75,8 @@ public class BoucleGameplay : MonoBehaviour
                 //MinusProsperity
                 Ressources.addProsperity(prosperityDie);
             }
-            RabbitText rbitText = rabbitText.GetComponent<RabbitText>();
-            rbitText.UpdateText(ListBunny.Length - indexDead.Count);
-
         }
+        else Ressources.addProsperity(prosperityAllEat);
         //Enlève la nourriture
         Ressources.eat();
         //Passage au jour suivant
@@ -86,12 +88,17 @@ public class BoucleGameplay : MonoBehaviour
         List<GameObject> ListBunny = GameObject.FindGameObjectsWithTag("Bunny").ToList();
         foreach (GameObject Bunny in ListBunny)
         {
-            Bunny.GetComponent<BunnyScript>().isWorking = false;
-            Bunny.GetComponent<BunnyScript>().isStudying = false;
-            Bunny.GetComponent<PlayerController>().SetVisible(true);
+            BunnyScript bunnyScript = Bunny.GetComponent<BunnyScript>();
+            PlayerController playerController = Bunny.GetComponent<PlayerController>();
+            //Incrémente l'âge
+            bunnyScript.age++;
+            //Ne travaille plus
+            bunnyScript.isWorking = false;
+            bunnyScript.isStudying = false;
+            playerController.SetVisible(true);
+            playerController.bunnyTarget = null;
             Bunny.GetComponent<BunnyWander>().enabled = false;
-            Bunny.GetComponent<PlayerController>().bunnyTarget = null;
-            if (Bunny.GetComponent<BunnyScript>().job.ToString() != "Vagabond") Bunny.GetComponent<BunnyScript>().isTired = true;
+            if (bunnyScript.job.ToString() != "Vagabond") bunnyScript.isTired = true;
         }
 
         //empêche les lapins de continuer d'étudier
@@ -190,6 +197,32 @@ public class BoucleGameplay : MonoBehaviour
 
         //Supprime la cible du bunny
         GameObject[] bunnies = GameObject.FindGameObjectsWithTag("Bunny");
+
+        //Vérifie si les lapins sont trop vieux
+        foreach(GameObject bunny in bunnies)
+        {
+            BunnyScript bunnyScript = bunny.GetComponent<BunnyScript>();
+            if (bunnyScript.age >= bunnyScript.ageDeath)
+            {
+                Destroy(bunny);
+                Ressources.addProsperity(prosperityDie);
+            }
+        }
+
+        //Met à jour les textes lapins
+        RabbitText rbitText = rabbitText.GetComponent<RabbitText>();
+        rbitText.UpdateText();
+
+        foreach (Farm farm in FindObjectsByType<Farm>())
+        {
+            Ressources.addFood(foodFarm);
+        }
+
+        //Si le joueur a plus de 50 carottes, +1 prosperité
+        if (Ressources.food > 50) Ressources.addProsperity(overFood);
+
+        //Si le joueur a plus de 40 lapins, +1 prosperité
+        if (GameObject.FindGameObjectsWithTag("Bunny").Length > 40) Ressources.addProsperity(overBunny);
 
         totalDayPassed++;
         dayTime = totalDayTime;
