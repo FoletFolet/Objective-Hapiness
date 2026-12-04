@@ -32,7 +32,7 @@ public class School : MonoBehaviour
     private void OnMouseDown()
     {   
         panel.SetActive(true);
-        if (GameObject.FindObjectsByType<School>().Length >= 2)
+        if (GameObject.FindObjectsByType<School>().Length >= 3)
         {
             school_People_TG.SetActive(true);
             textSchool2.SetActive(false);
