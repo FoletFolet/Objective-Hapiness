@@ -4,7 +4,7 @@ using UnityEngine;
 public class ShowName : MonoBehaviour
 {
     private BunnyScript bunnyScript;
-    [SerializeField] private TextMeshPro nameText;
+    [SerializeField] private TMP_Text nameText;
 
     private void Awake()
     {

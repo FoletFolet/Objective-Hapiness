@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 3c27d7520131ae94c97bdb60a36505f0
+guid: 2cd8afe54d4eb7a44a0fcf2e963e1b67
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - oldies cartoon
+  - Cartoonish
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0
