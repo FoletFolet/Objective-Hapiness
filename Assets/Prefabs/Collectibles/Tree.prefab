@@ -30,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -7.86, y: 0.00000063897653, z: -3.86}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 3, y: 1, z: 3}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6355036077901301768}
@@ -55,8 +55,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.42, y: 1.2, z: 0.81}
-  m_Center: {x: 0, y: 0.11, z: -0.19}
+  m_Size: {x: 0.4, y: 3, z: 0.3}
+  m_Center: {x: 0, y: 1.5, z: 0.4}
 --- !u!208 &970337361027858914
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -130,13 +130,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9101119713524566056}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.38268325, y: -0, z: -0, w: 0.9238796}
-  m_LocalPosition: {x: 0, y: 1.53, z: 0.69}
+  m_LocalRotation: {x: 0.13052616, y: 0, z: 0, w: 0.9914449}
+  m_LocalPosition: {x: 0, y: 2.06, z: 0.69}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6997570585923057025}
-  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 15, y: 0, z: 0}
 --- !u!212 &7324689244116007963
 SpriteRenderer:
   serializedVersion: 3

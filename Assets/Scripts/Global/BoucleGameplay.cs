@@ -1,7 +1,9 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem.XR;
@@ -45,7 +47,7 @@ public class BoucleGameplay : MonoBehaviour
         if (!isPaused && dayState == "Jour") dayTime -= Time.deltaTime * speedMult;
 
         //Soleil qui fait une rotation lors de la journée
-        //Sun.transform.eulerAngles = new Vector3(20 + dayTime * 100 / totalDayTime, 90f, 0f);
+        if (dayState == "Jour") Sun.transform.eulerAngles = new Vector3(20 + dayTime * 100 / totalDayTime, 90f, 0f);
 
         //A la fin de la journée
         if (dayTime <= 0 && dayState == "Jour")
@@ -63,10 +65,10 @@ public class BoucleGameplay : MonoBehaviour
             List<int> indexDead = new List<int>();
             for (int i = 0; i < ListBunny.Length - Ressources.food; i++)
             {
-                int currentDead = Random.Range(0, ListBunny.Length);
+                int currentDead = UnityEngine.Random.Range(0, ListBunny.Length);
                 while (indexDead.Contains(currentDead))
                 {
-                    currentDead = Random.Range(0, ListBunny.Length);
+                    currentDead = UnityEngine.Random.Range(0, ListBunny.Length);
                 }
                 indexDead.Add(currentDead);
                 //Tue le lapin
@@ -157,11 +159,18 @@ public class BoucleGameplay : MonoBehaviour
             yield return null;
         }
 
-        //Attends 1.5s, puis redémarre la boucle
+        //Attends que tout le monde soit dans une maison
+        while (!bunnyHome())
+        {
+            yield return null;
+        }
+        //Attends 0.5s
         yield return new WaitForSeconds(0.5f);
+        //Fait passer la nuit
+        StartCoroutine(skipNight());
         Eat();
         //Attends 1.5s, puis redémarre la boucle
-        yield return new WaitForSeconds(1.5f);
+        yield return new WaitForSeconds(2f);
 
         //Enlève 1 jour au cooldown des collectibles
         GameObject[] listCollectibles = GameObject.FindGameObjectsWithTag("Collectible");
@@ -210,8 +219,8 @@ public class BoucleGameplay : MonoBehaviour
         }
 
         //Met à jour les textes lapins
-        RabbitText rbitText = rabbitText.GetComponent<RabbitText>();
-        rbitText.UpdateText();
+        List<RabbitText> bunnyText = GameObject.FindObjectsByType<RabbitText>().ToList();
+        foreach (RabbitText rabbitText in bunnyText) rabbitText.UpdateText();
 
         foreach (Farm farm in FindObjectsByType<Farm>())
         {
@@ -257,6 +266,17 @@ public class BoucleGameplay : MonoBehaviour
         return true;
     }
 
+    public IEnumerator skipNight()
+    {
+        float elapsed = 0;
+        float startX = Sun.transform.eulerAngles.x;
+        while (elapsed < 1.5f)
+        {
+            Sun.transform.eulerAngles = new Vector3(Mathf.Lerp(startX, 120f - 360f, elapsed / 1.5f), 90f, 0f);
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+    }
     public static void setSpeedMult(int speedMulti)
     {
         speedMult = speedMulti;

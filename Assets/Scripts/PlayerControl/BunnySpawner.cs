@@ -16,6 +16,7 @@ public class BunnySpawner : MonoBehaviour
         if (time > spawnInterval)
         {
             SpawnBunny();
+            Ressources.addProsperity(1);
             time = 0;
         }
     }

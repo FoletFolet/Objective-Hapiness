@@ -92,7 +92,7 @@ MonoBehaviour:
   built: 0
   workingBunnies: []
   neededBunnies: 0
-  prosperityBuild: 10
+  prosperityBuild: 25
 --- !u!1 &8019209531940869288
 GameObject:
   m_ObjectHideFlags: 0

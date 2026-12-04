@@ -5,6 +5,9 @@
     "m_Properties": [
         {
             "m_Id": "f02b5c6bbc05429ab0e00e0e156707f7"
+        },
+        {
+            "m_Id": "b6a2a485895845479c56bd453d29b277"
         }
     ],
     "m_Keywords": [],
@@ -530,6 +533,9 @@
     "m_ChildObjectList": [
         {
             "m_Id": "f02b5c6bbc05429ab0e00e0e156707f7"
+        },
+        {
+            "m_Id": "b6a2a485895845479c56bd453d29b277"
         }
     ]
 }
@@ -904,6 +910,42 @@
         "w": 0.0
     },
     "m_Labels": []
+}
+
+{
+    "m_SGVersion": 3,
+    "m_Type": "UnityEditor.ShaderGraph.Internal.ColorShaderProperty",
+    "m_ObjectId": "b6a2a485895845479c56bd453d29b277",
+    "m_Guid": {
+        "m_GuidSerialized": "ea6e916e-7c40-42b1-b559-5d20bc3d73ac"
+    },
+    "promotedFromAssetID": "",
+    "promotedFromCategoryName": "",
+    "promotedOrdering": -1,
+    "m_Name": "Color",
+    "m_DefaultRefNameVersion": 1,
+    "m_RefNameGeneratedByDisplayName": "Color",
+    "m_DefaultReferenceName": "_Color",
+    "m_OverrideReferenceName": "",
+    "m_GeneratePropertyBlock": true,
+    "m_UseCustomSlotLabel": false,
+    "m_CustomSlotLabel": "",
+    "m_DismissedVersion": 0,
+    "m_Precision": 0,
+    "overrideHLSLDeclaration": false,
+    "hlslDeclarationOverride": 0,
+    "hideConnector": false,
+    "m_Hidden": false,
+    "m_PerRendererData": false,
+    "m_customAttributes": [],
+    "m_Value": {
+        "r": 0.0,
+        "g": 0.0,
+        "b": 0.0,
+        "a": 1.0
+    },
+    "isMainColor": false,
+    "m_ColorMode": 0
 }
 
 {

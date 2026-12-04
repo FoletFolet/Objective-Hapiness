@@ -22,10 +22,18 @@ public class PointerScript : MonoBehaviour
         transform.position = mousePosition;
         if (Input.GetMouseButtonDown(0))
         {
-            foreach (Transform child in transform)
+            Collider[] colliders = Physics.OverlapSphere(transform.position, 0.1f);
+            foreach (Collider col in colliders)
             {
-                if (child.tag == "Builds") PlaceBuild(child.gameObject);
+                if (col.gameObject.name == "ConstructibleZone")
+                {
+                    foreach (Transform child in transform)
+                    {
+                        if (child.tag == "Builds") PlaceBuild(child.gameObject);
+                    }
+                }
             }
+
         }
     }
 
