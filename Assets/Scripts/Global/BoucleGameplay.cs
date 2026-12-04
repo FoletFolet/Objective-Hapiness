@@ -41,6 +41,11 @@ public class BoucleGameplay : MonoBehaviour
         dayState = "Jour";
     }
 
+    private void Start()
+    {
+        GameObject.Find("Panel_School").gameObject.SetActive(false);
+    }
+
     void Update()
     {
         //Le timer continue tant qu'il fait jour et que le jeu n'est pas en pause

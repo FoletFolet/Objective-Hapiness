@@ -24,6 +24,7 @@ public class Construction : MonoBehaviour
     public bool built;
     public List<GameObject> workingBunnies;
     public int neededBunnies;
+    private GameObject smoke;
 
     [SerializeField] private int prosperityBuild;
     private ToggleGroup toggleGroup;
@@ -56,6 +57,9 @@ public class Construction : MonoBehaviour
                 break;
         }
         neededBunnies = build.GetComponent<BuildableToggle>().macons;
+
+        smoke = transform.Find("Smoke").gameObject;
+        smoke.SetActive(false);
     }
     // Update is called once per frame
     void Update()
@@ -113,7 +117,7 @@ public class Construction : MonoBehaviour
 
     public void OnPlaced()
     {
-        spriteRenderer.sprite = construction;
+        spriteRenderer.sprite = null;
         //Désactive les autres scripts du batiment
         MonoBehaviour[] scripts = gameObject.GetComponents<MonoBehaviour>();
         foreach (MonoBehaviour script in scripts)
@@ -125,6 +129,7 @@ public class Construction : MonoBehaviour
             }
             script.enabled = false;
         }
+        smoke.SetActive(true);
     }
 
     public void ConstructionFinished()
@@ -145,6 +150,7 @@ public class Construction : MonoBehaviour
             //
             script.enabled = true;
         }
+        smoke.SetActive(false);
 
     }
 }

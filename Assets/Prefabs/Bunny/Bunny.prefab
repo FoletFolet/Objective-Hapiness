@@ -884,7 +884,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BunnyScript
   bunnyName: 
-  job: 4
+  job: 0
   futureJob: 
   age: 1
   ageDeath: 15
@@ -981,7 +981,7 @@ MonoBehaviour:
   - Jolly
   lumberList:
   - le bucheron
-  - le bucheronne
+  - la bucheronne
   - le coupeur de bois
   - la coupeuse de bois
   - la scie

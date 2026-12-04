@@ -15,7 +15,14 @@ public class BreakCollectible : MonoBehaviour
         Food
     }
     public ressources ressource;
-    // Update is called once per frame
+
+    private GameObject smoke;
+
+    private void Start()
+    {
+        smoke = transform.Find("Smoke").gameObject;
+        smoke.SetActive(false);
+    }
     public void StartBreaking()
     {
         StartCoroutine(BreakTimer());
@@ -23,6 +30,7 @@ public class BreakCollectible : MonoBehaviour
 
     public IEnumerator BreakTimer()
     {
+        smoke.SetActive(true);
         float chrono = 0;
         while (chrono < timeDestroy)
         {
@@ -37,6 +45,8 @@ public class BreakCollectible : MonoBehaviour
 
     public void Break()
     {
+        smoke.SetActive(false);
+
         //Ajouter à nos ressources
         switch (ressource)
         {

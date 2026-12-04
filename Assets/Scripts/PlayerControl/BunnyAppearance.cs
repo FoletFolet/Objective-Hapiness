@@ -47,7 +47,7 @@ public class BunnyAppearance : MonoBehaviour
         randomMouth = mouthList[Random.Range(0, mouthList.Length)];
         randomColor = colorList[Random.Range(0, colorList.Length)];
         randomName = nameList[Random.Range(0, nameList.Length)];
-        GetComponent<BunnyScript>().bunnyName = randomName;
+        UpdateName();
         GetComponent<ShowName>().setText();
     }
 
