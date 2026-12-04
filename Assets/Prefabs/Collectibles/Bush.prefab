@@ -193,8 +193,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3833eca94cd5bb84fb2f3800e2f4a542, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BreakCollectible
-  timeDestroy: 20
-  ressourceQuantity: 2
+  timeDestroy: 10
+  ressourceQuantity: 3
   baseCooldown: 3
   Cooldown: 0
   ressource: 2
