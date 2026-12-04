@@ -867,7 +867,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   agent: {fileID: 8847488579628773236}
-  baseSpeed: 7
+  baseSpeed: 10
   baseAcceleration: 100
   bunnyTarget: {fileID: 0}
   targetType: 
@@ -884,7 +884,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BunnyScript
   bunnyName: 
-  job: 0
+  job: 4
   futureJob: 
   age: 1
   ageDeath: 15

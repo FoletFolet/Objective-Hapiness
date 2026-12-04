@@ -1,0 +1,454 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-7207221771177640239
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/COLLECTIBLES/bushcarrot_harvesting
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/COLLECTIBLES/bushcarrot_harvesting
+  Guid:
+    Data1: 1060009279
+    Data2: 1226922376
+    Data3: -1662396759
+    Data4: 1824284445
+  Banks:
+  - {fileID: 6019559082139228602}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-6839080506185160728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/BUILDINGS/building_placeOnMapFromUi
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/BUILDINGS/building_placeOnMapFromUi
+  Guid:
+    Data1: -1625679562
+    Data2: 1327352831
+    Data3: 416302768
+    Data4: -2106872517
+  Banks:
+  - {fileID: 6019559082139228602}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-2804662930180532231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/BUNNY/bunny_walk
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/BUNNY/bunny_walk
+  Guid:
+    Data1: 82005664
+    Data2: 1326990138
+    Data3: -1710690630
+    Data4: -307572947
+  Banks:
+  - {fileID: 6019559082139228602}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-2309221102832592031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/COLLECTIBLES/rock_breaking
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/COLLECTIBLES/rock_breaking
+  Guid:
+    Data1: -548840473
+    Data2: 1177647288
+    Data3: -1472409701
+    Data4: 1256263255
+  Banks:
+  - {fileID: 6019559082139228602}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-1327295590381352591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/BUNNY/bunny_jobLearned
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/BUNNY/bunny_jobLearned
+  Guid:
+    Data1: 1490417680
+    Data2: 1133348269
+    Data3: -915065958
+    Data4: 1831126504
+  Banks:
+  - {fileID: 6019559082139228602}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-829295697293987513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/BUNNY/bunny_spawn
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/BUNNY/bunny_spawn
+  Guid:
+    Data1: 1064138191
+    Data2: 1229668372
+    Data3: 1305123459
+    Data4: -1846904427
+  Banks:
+  - {fileID: 6019559082139228602}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-805416983881594112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/ui_click
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/UI/ui_click
+  Guid:
+    Data1: 615412573
+    Data2: 1291534813
+    Data3: 1978079141
+    Data4: -674381590
+  Banks:
+  - {fileID: 6019559082139228602}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d32cf7c32a3ed8347bac48ef5ed56d82, type: 3}
+  m_Name: FMODStudioCache
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EventCache
+  EditorBanks:
+  - {fileID: 9046914486517045443}
+  - {fileID: 6019559082139228602}
+  EditorEvents:
+  - {fileID: -1327295590381352591}
+  - {fileID: 3895806862409637828}
+  - {fileID: -6839080506185160728}
+  - {fileID: -7207221771177640239}
+  - {fileID: 3081467110826417516}
+  - {fileID: -805416983881594112}
+  - {fileID: 7194687059742133597}
+  - {fileID: -2804662930180532231}
+  - {fileID: 1263574161612941084}
+  - {fileID: -829295697293987513}
+  - {fileID: 3097002187914957239}
+  - {fileID: 3988685191247427729}
+  - {fileID: -2309221102832592031}
+  EditorParameters: []
+  MasterBanks:
+  - {fileID: 6019559082139228602}
+  StringsBanks:
+  - {fileID: 9046914486517045443}
+  cacheVersion: 132096
+  cacheTime: 639319792652686272
+  SerializableEventsDict:
+  - key: event:/BUNNY/bunny_jobLearned
+    index: 0
+  - key: event:/BUILDINGS/building_constructing
+    index: 1
+  - key: event:/BUILDINGS/building_placeOnMapFromUi
+    index: 2
+  - key: event:/COLLECTIBLES/bushcarrot_harvesting
+    index: 3
+  - key: event:/AMB/amb_windbirds
+    index: 4
+  - key: event:/UI/ui_click
+    index: 5
+  - key: event:/MUSIC/Game_Music
+    index: 6
+  - key: event:/BUNNY/bunny_walk
+    index: 7
+  - key: event:/BUILDINGS/building_constructingDone
+    index: 8
+  - key: event:/BUNNY/bunny_spawn
+    index: 9
+  - key: event:/COLLECTIBLES/tree_cutting
+    index: 10
+  - key: event:/BUILDINGS/building_selectingFromUi
+    index: 11
+  - key: event:/COLLECTIBLES/rock_breaking
+    index: 12
+--- !u!114 &1263574161612941084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/BUILDINGS/building_constructingDone
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/BUILDINGS/building_constructingDone
+  Guid:
+    Data1: 1681084333
+    Data2: 1150548871
+    Data3: 1083529646
+    Data4: -856906006
+  Banks:
+  - {fileID: 6019559082139228602}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &3081467110826417516
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/AMB/amb_windbirds
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/AMB/amb_windbirds
+  Guid:
+    Data1: -156858277
+    Data2: 1252709483
+    Data3: -1692651868
+    Data4: 1416765458
+  Banks:
+  - {fileID: 6019559082139228602}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 64000
+--- !u!114 &3097002187914957239
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/COLLECTIBLES/tree_cutting
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/COLLECTIBLES/tree_cutting
+  Guid:
+    Data1: -1304844330
+    Data2: 1077009409
+    Data3: 125122471
+    Data4: -1535306830
+  Banks:
+  - {fileID: 6019559082139228602}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &3895806862409637828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/BUILDINGS/building_constructing
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/BUILDINGS/building_constructing
+  Guid:
+    Data1: 225702420
+    Data2: 1308477224
+    Data3: -1784951167
+    Data4: 1512904594
+  Banks:
+  - {fileID: 6019559082139228602}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &3988685191247427729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/BUILDINGS/building_selectingFromUi
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/BUILDINGS/building_selectingFromUi
+  Guid:
+    Data1: 1567611862
+    Data2: 1163796895
+    Data3: 994744197
+    Data4: -897021053
+  Banks:
+  - {fileID: 6019559082139228602}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &6019559082139228602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: "../../AUDIO/FMOD/Jolly Bunn'\xEEle/Build/Desktop/Desktop/Desktop/Master.bank"
+  Name: Master
+  StudioPath: bank:/Master
+  lastModified: 639319792652681031
+  FileSizes: []
+  Exists: 1
+--- !u!114 &7194687059742133597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/MUSIC/Game_Music
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/MUSIC/Game_Music
+  Guid:
+    Data1: 1948538259
+    Data2: 1260366234
+    Data3: -1101191288
+    Data4: 113834375
+  Banks:
+  - {fileID: 6019559082139228602}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 270001
+--- !u!114 &9046914486517045443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.strings.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: "../../AUDIO/FMOD/Jolly Bunn'\xEEle/Build/Desktop/Desktop/Desktop/Master.strings.bank"
+  Name: Master.strings
+  StudioPath: bank:/Master.strings
+  lastModified: 639319792652686272
+  FileSizes:
+  - Name: 
+    Value: 1402
+  Exists: 1
