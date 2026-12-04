@@ -13,7 +13,12 @@ public class SpeedMult : MonoBehaviour
     }
     private void Toggle(bool isCheck)
     {
-        if (isCheck) BoucleGameplay.setSpeedMult(speedMult);
+        if (isCheck)
+        {
+            BoucleGameplay.setSpeedMult(speedMult);
+            transform.Find("Background").GetComponent<Image>().color = Color.orange;
+        }
+        else transform.Find("Background").GetComponent<Image>().color = Color.white;
     }
 
 }

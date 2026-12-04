@@ -17,6 +17,7 @@ public class CameraScript : MonoBehaviour
     private float mousePosY;
     public Camera cam;
     private CameraZoom camZoom;
+    [SerializeField] private float speedmult;
 
     private void Awake()
     {
@@ -28,7 +29,7 @@ public class CameraScript : MonoBehaviour
         //Position de la souris sur l'écran
         mousePosX = Mouse.current.position.x.ReadValue();
         mousePosY = Mouse.current.position.y.ReadValue();
-        movementSpeed = camZoom.zoom;
+        movementSpeed = camZoom.zoom * speedmult;
 
         //Déplace la caméra si la souris est sur le bord de l'écran
         //La vitesse de déplacement est proportionnelle à la distance au boord de la caméra

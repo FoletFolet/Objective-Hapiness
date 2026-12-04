@@ -17,6 +17,7 @@ public class PauseButton : MonoBehaviour
         {
             BoucleGameplay.setSpeedMult(0);
             BoucleGameplay.pauseGame(true);
+            transform.Find("Background").GetComponent<Image>().color = Color.orange;
         }
         else
         {
@@ -27,6 +28,7 @@ public class PauseButton : MonoBehaviour
                 SpeedMult speedMult = activeToggle.GetComponent<SpeedMult>();
                 if (speedMult != null) BoucleGameplay.setSpeedMult(speedMult.speedMult);
             }
+            transform.Find("Background").GetComponent<Image>().color = Color.white;
         }
     }
 
