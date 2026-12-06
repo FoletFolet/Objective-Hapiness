@@ -31,24 +31,25 @@ public class CameraScript : MonoBehaviour
         mousePosY = Mouse.current.position.y.ReadValue();
         movementSpeed = camZoom.zoom * speedmult;
 
+
         //Déplace la caméra si la souris est sur le bord de l'écran
         //La vitesse de déplacement est proportionnelle à la distance au boord de la caméra
         if (mousePosX > Screen.width - edgeSize)
         {
-            newPosition.x += Math.Min(Math.Abs(mousePosX - (Screen.width - edgeSize)) / edgeSize * movementSpeed, movementSpeed) * Time.deltaTime;
+            newPosition.x = Math.Min(75, transform.position.x + Math.Min(Math.Abs(mousePosX - (Screen.width - edgeSize)) / edgeSize * movementSpeed, movementSpeed) * Time.deltaTime);
         }
         else if (mousePosX < edgeSize)
         {
-            newPosition.x -= Math.Min(Math.Abs(mousePosX - edgeSize) / edgeSize * movementSpeed, movementSpeed) * Time.deltaTime;
+            newPosition.x = Math.Max(-60,transform.position.x - Math.Min(Math.Abs(mousePosX - edgeSize) / edgeSize * movementSpeed, movementSpeed) * Time.deltaTime);
         }
 
         if (mousePosY > Screen.height - edgeSize)
         {
-            newPosition.z += Math.Min(Math.Abs(mousePosY - (Screen.height - edgeSize)) / edgeSize * movementSpeed, movementSpeed) * Time.deltaTime;
+            newPosition.z = Math.Min(75,transform.position.z + Math.Min(Math.Abs(mousePosY - (Screen.height - edgeSize)) / edgeSize * movementSpeed, movementSpeed) * Time.deltaTime);
         }
         else if (mousePosY < edgeSize)
         {
-            newPosition.z -= Math.Min(Math.Abs(mousePosY - edgeSize) / edgeSize * movementSpeed, movementSpeed) * Time.deltaTime;
+            newPosition.z = Math.Max(-115,transform.position.z - Math.Min(Math.Abs(mousePosY - edgeSize) / edgeSize * movementSpeed, movementSpeed) * Time.deltaTime);
         }
 
         //Déplace la caméra à sa nouvelle position
