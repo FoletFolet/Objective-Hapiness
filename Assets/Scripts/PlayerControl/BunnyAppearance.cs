@@ -49,7 +49,6 @@ public class BunnyAppearance : MonoBehaviour
         randomEyes = eyesList[Random.Range(0, eyesList.Length)];
         randomMouth = mouthList[Random.Range(0, mouthList.Length)];
         randomColor = colorList[Random.Range(0, colorList.Length)];
-        randomColor.a = 1;
         randomName = nameList[Random.Range(0, nameList.Length)];
         bunnyscript.bunnyName = randomName;
         ChangeJob((int)bunnyscript.job);

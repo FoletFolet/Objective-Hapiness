@@ -13,6 +13,7 @@ public class School : MonoBehaviour
     private static GameObject school_People_TG;
     private static GameObject textSchool2;
     private static GameObject Arrow;
+    private School school;
 
     private void Start()
     {
@@ -21,6 +22,8 @@ public class School : MonoBehaviour
 
     private void Awake()
     {
+        school = GetComponent<School>();
+
         if (panel == null)
         {
             panel = GameObject.Find("Panel_School");
@@ -31,18 +34,21 @@ public class School : MonoBehaviour
     }
     private void OnMouseDown()
     {   
-        panel.SetActive(true);
-        if (GameObject.FindObjectsByType<School>().Length >= 3)
+        if (school.enabled)
         {
-            school_People_TG.SetActive(true);
-            textSchool2.SetActive(false);
-            Arrow.SetActive(true);
-        }
-        else
-        {
-            school_People_TG.SetActive(false);
-            textSchool2.SetActive(true);
-            Arrow.SetActive(false);
+            panel.SetActive(true);
+            if (GameObject.FindObjectsByType<School>().Length >= 3)
+            {
+                school_People_TG.SetActive(true);
+                textSchool2.SetActive(false);
+                Arrow.SetActive(true);
+            }
+            else
+            {
+                school_People_TG.SetActive(false);
+                textSchool2.SetActive(true);
+                Arrow.SetActive(false);
+            }
         }
     }
 

@@ -41,9 +41,9 @@ public class SchoolButton : MonoBehaviour
         jobs target;
 
         //Si reconversion possible
-        if (GameObject.FindObjectsByType<School>().Length < 2)
+        if (GameObject.FindObjectsByType<School>().Length < 3)
         {
-            target = (jobs)Enum.Parse(typeof(jobs), "Vagabond");
+            target = jobs.Vagabond;
         }
         else target = (jobs)Enum.Parse(typeof(jobs), activeTogglePeople.gameObject.name.Replace("Toggle_", ""));
 

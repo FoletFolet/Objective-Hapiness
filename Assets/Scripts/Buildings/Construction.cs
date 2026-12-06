@@ -118,6 +118,7 @@ public class Construction : MonoBehaviour
     public void OnPlaced()
     {
         spriteRenderer.sprite = null;
+        spriteRenderer.color = Color.white;
         //Désactive les autres scripts du batiment
         MonoBehaviour[] scripts = gameObject.GetComponents<MonoBehaviour>();
         foreach (MonoBehaviour script in scripts)

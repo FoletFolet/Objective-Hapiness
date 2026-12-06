@@ -10,9 +10,9 @@ public class Ressources : MonoBehaviour
     public static int food;
     public static int prosperity;
 
-    public int baseWood;
-    public int baseStone;
-    public int baseFood;
+    [SerializeField] private int baseWood;
+    [SerializeField] private int baseStone;
+    [SerializeField] private int baseFood;
 
     private static ProsperitySlider prosperitySlider;
     private static RessourceText woodText;
@@ -23,14 +23,13 @@ public class Ressources : MonoBehaviour
     private void Awake()
     {
         panel = GameObject.Find("Panel_End");
-    }
-    private void Start()
-    {
         //Nombre de base de chaques ressources
         wood = baseWood;
         stone = baseStone;
         food = baseFood;
-
+    }
+    private void Start()
+    {
         prosperitySlider = GameObject.FindAnyObjectByType<ProsperitySlider>();
         woodText = GameObject.Find("WoodText").GetComponent<RessourceText>();
         stoneText = GameObject.Find("StoneText").GetComponent<RessourceText>();
