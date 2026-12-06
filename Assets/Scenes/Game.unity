@@ -122242,6 +122242,18 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 5623727971502886500, guid: 369bc88027e9da74598f8581c9834c56, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5623727971502886500, guid: 369bc88027e9da74598f8581c9834c56, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5623727971502886500, guid: 369bc88027e9da74598f8581c9834c56, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7033197675657187687, guid: 369bc88027e9da74598f8581c9834c56, type: 3}
       propertyPath: m_Name
       value: Bunny

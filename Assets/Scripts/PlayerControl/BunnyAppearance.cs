@@ -37,7 +37,7 @@ public class BunnyAppearance : MonoBehaviour
 
     Sprite randomEyes;
     Sprite randomMouth;
-    Color randomColor;
+    public Color randomColor;
     string randomName;
 
     void Awake()
@@ -46,16 +46,17 @@ public class BunnyAppearance : MonoBehaviour
         randomEyes = eyesList[Random.Range(0, eyesList.Length)];
         randomMouth = mouthList[Random.Range(0, mouthList.Length)];
         randomColor = colorList[Random.Range(0, colorList.Length)];
+        randomColor.a = 1;
         randomName = nameList[Random.Range(0, nameList.Length)];
+        ChangeJob((int)GetComponent<BunnyScript>().job);
         UpdateName();
         GetComponent<ShowName>().setText();
     }
 
     public void ChangeJob(int job)
     {
-        // Contour du métier, avec la couleur au hasard
+        // Contour du métier
         outlineImage.sprite = outlineList[job];
-        outlineImage.color = randomColor;
 
         if (job == 4)
         {
@@ -81,6 +82,8 @@ public class BunnyAppearance : MonoBehaviour
                 mouthImage.sprite = null;
             }
         }
+        bodyImage.color = randomColor;
+        earsImage.color = randomColor;
     }
 
     public void UpdateName()

@@ -41,6 +41,7 @@ public class PointerScript : MonoBehaviour
                         {
                             StartCoroutine(placeCheck(child.gameObject));
                         }
+                        break;
                     }
                     else spriteRenderer.color = Color.red;
                 }

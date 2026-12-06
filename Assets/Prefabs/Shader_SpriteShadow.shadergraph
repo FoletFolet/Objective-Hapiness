@@ -285,10 +285,10 @@
     "m_ObjectId": "2019a7d29af04503a93703f13dd25b73",
     "m_Datas": [],
     "m_ActiveSubTarget": {
-        "m_Id": "76e0d312ab6840d7b3c36f9927bc33cb"
+        "m_Id": "6317228269ac4691ae2661115bc0a76b"
     },
     "m_AllowMaterialOverride": false,
-    "m_SurfaceType": 0,
+    "m_SurfaceType": 1,
     "m_ZTestMode": 4,
     "m_ZWriteControl": 1,
     "m_AlphaMode": 0,
@@ -621,6 +621,12 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.Rendering.Universal.ShaderGraph.UniversalSpriteUnlitSubTarget",
+    "m_ObjectId": "6317228269ac4691ae2661115bc0a76b"
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.BlockNode",
     "m_ObjectId": "67a12285ef03476fb83fa824c01da2b4",
     "m_Group": {
@@ -696,15 +702,6 @@
     "m_DefaultValue": 0.0,
     "m_Labels": [],
     "m_LiteralMode": false
-}
-
-{
-    "m_SGVersion": 2,
-    "m_Type": "UnityEditor.Rendering.Universal.ShaderGraph.UniversalUnlitSubTarget",
-    "m_ObjectId": "76e0d312ab6840d7b3c36f9927bc33cb",
-    "m_KeepLightingVariants": false,
-    "m_DefaultDecalBlending": true,
-    "m_DefaultSSAO": true
 }
 
 {
