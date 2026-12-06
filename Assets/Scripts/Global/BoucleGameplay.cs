@@ -197,6 +197,7 @@ public class BoucleGameplay : MonoBehaviour
 
         
         House[] Houses = FindObjectsByType<House>();
+        int bunniesHouse = 0;
         foreach (House house in Houses)
         {
             //Pour tout les lapins dans une maison
@@ -205,6 +206,7 @@ public class BoucleGameplay : MonoBehaviour
                 //Ne change pas les composants du lapin si celui ci est mort
                 if (bunny == null) continue;
 
+                bunniesHouse++;
                 //Les lapins ne sont plus fatigués
                 bunny.GetComponent<BunnyScript>().isTired = false;
                 //Rend le bunny invisible et intengible
@@ -218,6 +220,10 @@ public class BoucleGameplay : MonoBehaviour
             //Vide les maisons
             house.currentResidents.Clear();
         }
+
+        //Enlève autant de prosperité que de lapins qui ne sont pas dans une maison
+        int minusProsperity = GameObject.FindGameObjectsWithTag("Bunny").Where(bunny => bunny.GetComponent<BunnyScript>().job.ToString() != "Vagabond").ToList().Count() - bunniesHouse;
+        Ressources.addProsperity(minusProsperity * prosperityTired);
 
         //Supprime la cible du bunny
         GameObject[] bunnies = GameObject.FindGameObjectsWithTag("Bunny");
@@ -239,7 +245,10 @@ public class BoucleGameplay : MonoBehaviour
 
         foreach (Farm farm in FindObjectsByType<Farm>())
         {
-            Ressources.addFood(foodFarm);
+            if (!farm.GetComponent<Construction>().enabled)
+            {
+                Ressources.addFood(foodFarm);
+            }
         }
 
         //Si le joueur a plus de 50 carottes, +1 prosperité
@@ -254,7 +263,7 @@ public class BoucleGameplay : MonoBehaviour
             endGame = true;
             win = false;
         }
-        if (Ressources.prosperity == 100)
+        if (Ressources.prosperity >= 100)
         {
             endGame = true;
             win = true;
@@ -288,12 +297,7 @@ public class BoucleGameplay : MonoBehaviour
         {
             //Si le lapin est un vagabond
             if (bunny.GetComponent<BunnyScript>().job.ToString() == "Vagabond") continue;
-            //Si le lapin n'a pas trouvé de maison
-            if (bunny.GetComponent<PlayerController>().bunnyTarget == null)
-            {
-                Ressources.addProsperity(prosperityTired);
-                continue;
-            }
+            
 
             NavMeshAgent agent = bunny.GetComponent<NavMeshAgent>();
             if (agent == null || !agent.enabled) continue;

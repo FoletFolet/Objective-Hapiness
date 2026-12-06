@@ -119,6 +119,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 613f1bb7e131b4943aaf7d79dc2d7310, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MouseHover
+  baseScale: 1
+  hoverScale: 1.1
 --- !u!1 &2348018638065234993
 GameObject:
   m_ObjectHideFlags: 0
