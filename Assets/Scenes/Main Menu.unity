@@ -780,7 +780,7 @@ GameObject:
   - component: {fileID: 1660671429}
   - component: {fileID: 1660671428}
   - component: {fileID: 1660671427}
-  - component: {fileID: 1660671426}
+  - component: {fileID: 1660671430}
   m_Layer: 5
   m_Name: Credit_Button
   m_TagString: Untagged
@@ -808,18 +808,6 @@ RectTransform:
   m_AnchoredPosition: {x: 756, y: 239}
   m_SizeDelta: {x: 322, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1660671426
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1660671424}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 058eca805e8d53c4492c7438760cf790, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayGame
 --- !u!114 &1660671427
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -902,6 +890,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1660671424}
   m_CullTransparentMesh: 1
+--- !u!114 &1660671430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1660671424}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54028fda207c5574bba7608074cf24ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GoCredit
 --- !u!1 &1806135356
 GameObject:
   m_ObjectHideFlags: 0
