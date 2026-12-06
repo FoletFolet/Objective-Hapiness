@@ -35,7 +35,7 @@ public class PointerScript : MonoBehaviour
                 {
                     if (col.gameObject.name == "ConstructibleZone")
                     {
-                        spriteRenderer.color = Color.green;
+                        spriteRenderer.material.SetColor("_Color", Color.green);
 
                         if (Input.GetMouseButtonDown(0))
                         {
@@ -43,7 +43,7 @@ public class PointerScript : MonoBehaviour
                         }
                         break;
                     }
-                    else spriteRenderer.color = Color.red;
+                    else spriteRenderer.material.SetColor("_Color", Color.red);
                 }
 
             }

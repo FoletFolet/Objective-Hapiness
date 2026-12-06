@@ -85,8 +85,8 @@ public class BunnyAppearance : MonoBehaviour
                 mouthImage.sprite = null;
             }
         }
-        bodyImage.color = randomColor;
-        earsImage.color = randomColor;
+        bodyImage.material.SetColor("_Color", randomColor);
+        earsImage.material.SetColor("_Color", randomColor);
     }
 
     public void UpdateName()

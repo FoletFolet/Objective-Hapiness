@@ -25,7 +25,6 @@ public class School : MonoBehaviour
             school_People_TG = GameObject.Find("School_People_TG");
             textSchool2 = GameObject.Find("Text School2");
             Arrow = GameObject.Find("SchoolArrow");
-            panel.SetActive(false);
         }
     }
     private void OnMouseDown()

@@ -13,13 +13,13 @@ public class MouseHover : MonoBehaviour
 
     private void OnMouseEnter()
     {
-        SpriteRenderer.color = Color.yellow;
+        SpriteRenderer.material.SetColor("_Color", Color.yellow);
         transform.localScale = new Vector3(hoverScale, 1, hoverScale);
     }
 
     private void OnMouseExit()
     {
-        SpriteRenderer.color = Color.white;
+        SpriteRenderer.material.SetColor("_Color", Color.white);
         transform.localScale = new Vector3(baseScale, 1, baseScale);
     }
 }

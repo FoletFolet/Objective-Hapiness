@@ -47,7 +47,7 @@ public class BoucleGameplay : MonoBehaviour
 
     private void Start()
     {
-        GameObject.Find("Panel_School").gameObject.SetActive(false);
+        GameObject.Find("Panel_School").SetActive(false);
     }
 
     void Update()

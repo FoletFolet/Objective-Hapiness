@@ -15,8 +15,11 @@ public class BuildableToggleGroup : MonoBehaviour
     public void setOff()
     {
         Toggle activeToggle = toggleGroup.ActiveToggles().FirstOrDefault();
-        BuildableToggle buildableToggle = activeToggle.GetComponent<BuildableToggle>();
-        activeToggle.isOn = false;
-        buildableToggle.UseRessources();
+        if (activeToggle != null )
+        {
+            BuildableToggle buildableToggle = activeToggle.GetComponent<BuildableToggle>();
+            activeToggle.isOn = false;
+            buildableToggle.UseRessources();
+        }
     }
 }
