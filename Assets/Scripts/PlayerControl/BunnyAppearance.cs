@@ -37,18 +37,22 @@ public class BunnyAppearance : MonoBehaviour
 
     Sprite randomEyes;
     Sprite randomMouth;
-    public Color randomColor;
+    Color randomColor;
     string randomName;
+    BunnyScript bunnyscript;
 
     void Awake()
     {
+        bunnyscript = GetComponent<BunnyScript>();
+
         // Tirage au hasard à la naissance
         randomEyes = eyesList[Random.Range(0, eyesList.Length)];
         randomMouth = mouthList[Random.Range(0, mouthList.Length)];
         randomColor = colorList[Random.Range(0, colorList.Length)];
         randomColor.a = 1;
         randomName = nameList[Random.Range(0, nameList.Length)];
-        ChangeJob((int)GetComponent<BunnyScript>().job);
+        bunnyscript.bunnyName = randomName;
+        ChangeJob((int)bunnyscript.job);
         UpdateName();
         GetComponent<ShowName>().setText();
     }
@@ -88,21 +92,20 @@ public class BunnyAppearance : MonoBehaviour
 
     public void UpdateName()
     {
-        string job = GetComponent<BunnyScript>().job.ToString();
-        BunnyScript bunnyScript = GetComponent<BunnyScript>();
+        string job = bunnyscript.job.ToString();
         switch (job)
         {
             case "Bucheron":
-                bunnyScript.bunnyName = randomName + " " + lumberList[Random.Range(0, lumberList.Length)];
+                bunnyscript.bunnyName = randomName + " " + lumberList[Random.Range(0, lumberList.Length)];
                 break;
             case "Mineur":
-                bunnyScript.bunnyName = randomName + " " + minerList[Random.Range(0, minerList.Length)];
+                bunnyscript.bunnyName = randomName + " " + minerList[Random.Range(0, minerList.Length)];
                 break;
             case "Cueilleur":
-                bunnyScript.bunnyName = randomName + " " + foodList[Random.Range(0, foodList.Length)];
+                bunnyscript.bunnyName = randomName + " " + foodList[Random.Range(0, foodList.Length)];
                 break;
             case "Macon":
-                bunnyScript.bunnyName = randomName + " " + masonList[Random.Range(0, masonList.Length)];
+                bunnyscript.bunnyName = randomName + " " + masonList[Random.Range(0, masonList.Length)];
                 break;
         }
 
