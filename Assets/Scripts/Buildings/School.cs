@@ -15,11 +15,6 @@ public class School : MonoBehaviour
     private static GameObject Arrow;
     private School school;
 
-    private void Start()
-    {
-        panel.SetActive(false);
-    }
-
     private void Awake()
     {
         school = GetComponent<School>();
@@ -30,6 +25,7 @@ public class School : MonoBehaviour
             school_People_TG = GameObject.Find("School_People_TG");
             textSchool2 = GameObject.Find("Text School2");
             Arrow = GameObject.Find("SchoolArrow");
+            panel.SetActive(false);
         }
     }
     private void OnMouseDown()
@@ -58,7 +54,7 @@ public class School : MonoBehaviour
         bunnyScript.isStudying = true;
 
         //Définit l'école la plus proche
-        List<GameObject> schools = FindObjectsByType<School>().Select(s => s.gameObject).OrderBy(s => (s.transform.position - bunny.transform.position).sqrMagnitude).ToList();
+        List<GameObject> schools = FindObjectsByType<School>().Select(s => s.gameObject).Where(s => s.GetComponent<School>().enabled).OrderBy(s => (s.transform.position - bunny.transform.position).sqrMagnitude).ToList();
         PlayerController playerController = bunny.GetComponent<PlayerController>();
         //Déplace le lapin
         playerController.bunnyTarget = schools[0];
