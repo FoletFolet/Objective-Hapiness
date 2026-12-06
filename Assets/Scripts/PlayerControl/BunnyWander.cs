@@ -4,13 +4,14 @@ using UnityEngine.AI;
 public class BunnyWander : MonoBehaviour
 {
     public float radius = 8f;
-    float waitTime = 3f;
+    float waitTime;
     float timer;
     NavMeshAgent agent;
 
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
+        waitTime = Random.Range(2f, 6f);
     }
 
     void Update()

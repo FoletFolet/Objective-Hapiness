@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5554530638224762377}
   - component: {fileID: 3357336338557338546}
   - component: {fileID: 5443746024188095548}
+  - component: {fileID: 6712738831935382072}
   m_Layer: 0
   m_Name: Carrot
   m_TagString: Collectible
@@ -106,6 +107,18 @@ MonoBehaviour:
   baseCooldown: 3
   Cooldown: 0
   ressource: 2
+--- !u!114 &6712738831935382072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 668303818811547819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 613f1bb7e131b4943aaf7d79dc2d7310, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MouseHover
 --- !u!1 &2348018638065234993
 GameObject:
   m_ObjectHideFlags: 0
@@ -279,7 +292,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: 7b02a67c9f060cb489f5fa4b99f093e6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

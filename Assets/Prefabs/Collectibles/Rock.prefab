@@ -105,6 +105,7 @@ GameObject:
   - component: {fileID: 5291470523977623501}
   - component: {fileID: 910728721716089021}
   - component: {fileID: 5323254631360198043}
+  - component: {fileID: 3165048866995169305}
   m_Layer: 0
   m_Name: Rock
   m_TagString: Collectible
@@ -198,6 +199,18 @@ MonoBehaviour:
   baseCooldown: 3
   Cooldown: 0
   ressource: 1
+--- !u!114 &3165048866995169305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7348996852756302537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 613f1bb7e131b4943aaf7d79dc2d7310, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MouseHover
 --- !u!1 &8562337278016698356
 GameObject:
   m_ObjectHideFlags: 0
@@ -279,7 +292,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: 7b02a67c9f060cb489f5fa4b99f093e6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
