@@ -26,6 +26,8 @@ public class Construction : MonoBehaviour
     public int neededBunnies;
     private GameObject smoke;
 
+    BuildableToggleGroup buildableToggleGroup;
+
     [SerializeField] private int prosperityBuild;
     private ToggleGroup toggleGroup;
 
@@ -60,6 +62,7 @@ public class Construction : MonoBehaviour
 
         smoke = transform.Find("Smoke").gameObject;
         smoke.SetActive(false);
+        buildableToggleGroup = GameObject.Find("BuildabeToggleGroup").GetComponent<BuildableToggleGroup>();
     }
     // Update is called once per frame
     void Update()
@@ -126,6 +129,8 @@ public class Construction : MonoBehaviour
             if (script.GetType().Name == "Construction")
             {
                 script.enabled = true;
+                //Retire les ressources nécessaires
+                buildableToggleGroup.setOff();
                 continue;
             }
             script.enabled = false;

@@ -12,7 +12,6 @@ public class PointerScript : MonoBehaviour
     public GameObject Farm;
     public GameObject Library;
     public GameObject Museum;
-    public ToggleGroup toggleGroupBuild;
     public GameObject childBuild;
 
     void Start()
@@ -94,16 +93,11 @@ public class PointerScript : MonoBehaviour
         //Réactive les collisions
         build.GetComponent<Collider>().enabled = true;
         build.GetComponent<NavMeshObstacle>().enabled = true;
-        //Retire les ressources nécessaires
-        BuildableToggleGroup buildableToggleGroup = toggleGroupBuild.GetComponent<BuildableToggleGroup>();
-        buildableToggleGroup.setOff();
-
     }
 
     private IEnumerator placeCheck(GameObject child)
     {
         yield return new WaitForSeconds(0.3f);
-        GameObject.Find("BuildabeToggleGroup").GetComponent<ToggleGroup>().ActiveToggles().FirstOrDefault().isOn = false;
         GameObject.Find("CancelBuild").SetActive(false);
         if (child != null || child.GetComponentInParent<PointerScript>().gameObject.name == "Pointer") PlaceBuild(child.gameObject);
     }
