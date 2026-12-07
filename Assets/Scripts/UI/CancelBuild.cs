@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -16,5 +17,7 @@ public class CancelBuild : MonoBehaviour
     private void cancelBuild()
     {
         Destroy(pointer.GetComponentInChildren<Construction>().gameObject);
+        ToggleGroup toggleGroup = GameObject.Find("BuildabeToggleGroup").GetComponent<ToggleGroup>();
+        toggleGroup.ActiveToggles().FirstOrDefault().isOn = false;
     }
 }
