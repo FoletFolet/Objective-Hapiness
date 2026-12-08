@@ -17624,7 +17624,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c96bf2e21af561f4abe074c57e6d5f9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraScript
-  edgeSize: 120
+  edgeSize: 60
   movementSpeed: 0
   cam: {fileID: 116921898}
   speedmult: 0.7
