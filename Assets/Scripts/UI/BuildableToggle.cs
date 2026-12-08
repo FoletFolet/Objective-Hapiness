@@ -40,17 +40,9 @@ public class BuildableToggle : MonoBehaviour
         {
             GameObject[] totalBunnies = GameObject.FindGameObjectsWithTag("Bunny");
             //Liste de lapins maçons disponibles
-            List<GameObject> availableBunnies = new List<GameObject>();
-            foreach (GameObject bunny in totalBunnies)
-            {
-                BunnyScript bunnyScript = bunny.GetComponent<BunnyScript>();
-                if (!bunnyScript.isWorking && bunnyScript.job.ToString() == "Macon" && !bunnyScript.isTired)
-                {
-                    availableBunnies.Add(bunny);
-                }
-            }
+            int availableBunnies = GameObject.FindGameObjectsWithTag("Bunny").Count(bunny => bunny.GetComponent<BunnyScript>().job.ToString() == "Macon" && !bunny.GetComponent<BunnyScript>().isTired && !bunny.GetComponent<BunnyScript>().isStudying && !bunny.GetComponent<BunnyScript>().isWorking);
             //Si on a assez de lapin disponibles, on peut placer le batiment
-            if (availableBunnies.Count >= macons)
+            if (availableBunnies >= macons)
             {
                 cancelButton.SetActive(true);
                 PointerScript pointerScript = Pointer.GetComponent<PointerScript>();

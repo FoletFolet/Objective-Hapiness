@@ -70,16 +70,7 @@ public class Construction : MonoBehaviour
         //Si pas assez de lapins actuellement en train de travailler / sur la route
         if (workingBunnies.Count < neededBunnies)
         {
-            List<GameObject> availableBunnies = new List<GameObject>();
-            foreach (GameObject bunny in GameObject.FindGameObjectsWithTag("Bunny"))
-            {
-                //Lapins disponibles
-                BunnyScript bunnyScript = bunny.GetComponent<BunnyScript>();
-                if (!bunnyScript.isWorking && bunnyScript.job.ToString() == "Macon" && !bunnyScript.isTired)
-                {
-                    availableBunnies.Add(bunny);
-                }
-            }
+            List<GameObject> availableBunnies = GameObject.FindGameObjectsWithTag("Bunny").Where(bunny => bunny.GetComponent<BunnyScript>().job.ToString() == "Macon" && !bunny.GetComponent<BunnyScript>().isTired && !bunny.GetComponent<BunnyScript>().isStudying && !bunny.GetComponent<BunnyScript>().isWorking).ToList();
 
             //Trie la liste en fonction de la distance avec le batiment
             availableBunnies = availableBunnies.OrderBy(bunny => (bunny.transform.position - transform.position).sqrMagnitude).ToList();
@@ -153,8 +144,15 @@ public class Construction : MonoBehaviour
                 script.enabled = false;
                 continue;
             }
-            //
             script.enabled = true;
+        }
+        //Les lapins ont de nouveau leurs collisions et peuvent de nouveau retravailler
+        foreach ( GameObject bunny in workingBunnies)
+        {
+            bunny.GetComponent<Collider>().enabled = true;
+            bunny.GetComponent<NavMeshAgent>().enabled = true;
+            bunny.GetComponent<BunnyScript>().isWorking = false;
+            bunny.GetComponent<BunnyWander>().enabled = true;
         }
         smoke.SetActive(false);
 

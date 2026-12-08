@@ -54,9 +54,15 @@ public class PlayerController : MonoBehaviour
                     {
                         SetVisible(false);
                     }
-                    //Le lapin recommence à gambader
-                    bunnyWander.enabled = true;
+                    else if (targetType == "Construction")
+                    {
+                        GetComponent<Collider>().enabled = false;
+                        GetComponent<NavMeshAgent>().enabled = false;
+                        bunnyWander.enabled = false;
+                    }
                     bunnyTarget = null;
+                    
+
                 }
             }
         }
