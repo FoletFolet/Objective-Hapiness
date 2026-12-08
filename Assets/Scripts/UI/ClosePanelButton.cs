@@ -12,5 +12,6 @@ public class ClosePanelButton : MonoBehaviour
     void Close()
     {
         gameObject.SetActive(false);
+        BoucleGameplay.setSpeedMult(1);
     }
 }

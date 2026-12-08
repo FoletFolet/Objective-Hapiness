@@ -13,7 +13,6 @@ public class BoucleGameplay : MonoBehaviour
 {
     public GameObject Sun;
     public static bool isPaused;
-    public int baseSpeedMult;
     public static int speedMult;
     public static int totalDayTime;
     public int _totalDayTime;
@@ -23,9 +22,9 @@ public class BoucleGameplay : MonoBehaviour
     public static string dayState;
     public Image clockHand;
     public static float dayTime;
-    private bool endGame;
-    private bool win;
-    private GameObject endPanel;
+    bool endGame;
+    bool win;
+    GameObject endPanel;
 
     [SerializeField] private int prosperityDie;
     [SerializeField] private int prosperityTired;
@@ -41,7 +40,7 @@ public class BoucleGameplay : MonoBehaviour
         ClockHand ClockHand = clockHand.GetComponent<ClockHand>();
         ClockHand.StartCoroutine(ClockHand.Rotate());
         totalDayPassed = 1;
-        speedMult = baseSpeedMult;
+        speedMult = 0;
         dayState = "Jour";
     }
 

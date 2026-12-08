@@ -9,6 +9,7 @@ public class ClockHand : MonoBehaviour
     public float goBackStart;
     public int totalRotation;
     private Image hand;
+    private GameObject start_Panel;
     void Awake()
     {
         timeFullTurn = BoucleGameplay.totalDayTime;
