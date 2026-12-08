@@ -29,7 +29,7 @@ public class PauseButton : MonoBehaviour
             BoucleGameplay.pauseGame(true);
             transform.Find("Background").GetComponent<Image>().color = Color.orange;
             pause.SetActive(true);
-            play.SetActive(false    );
+            play.SetActive(false);
         }
         else
         {

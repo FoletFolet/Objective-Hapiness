@@ -90,7 +90,7 @@ public class Construction : MonoBehaviour
             }
         }
         //Si assez de macons travaillent, on incrémente le minuteur
-        if (workingBunnies.Count == neededBunnies && workersNear() && chrono < constructionTime && !built) chrono += Time.deltaTime * BoucleGameplay.speedMult;
+        if (workingBunnies.Count == neededBunnies && workersNear() && chrono < constructionTime && !built && !BoucleGameplay.isPaused) chrono += Time.deltaTime * BoucleGameplay.speedMult;
 
         //Quand le temps est écoulé
         if (chrono >= constructionTime) ConstructionFinished();
