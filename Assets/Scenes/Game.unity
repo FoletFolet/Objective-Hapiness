@@ -22245,7 +22245,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClockHand
   goBackStart: 0.5
-  totalRotation: 270
+  totalRotation: 360
 --- !u!114 &366917728
 MonoBehaviour:
   m_ObjectHideFlags: 0

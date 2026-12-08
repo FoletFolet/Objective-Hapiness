@@ -104,7 +104,6 @@ public class BoucleGameplay : MonoBehaviour
             bunnyScript.age++;
             //Ne travaille plus
             bunnyScript.isWorking = false;
-            bunnyScript.isStudying = false;
             playerController.SetVisible(true);
             playerController.bunnyTarget = null;
             Bunny.GetComponent<BunnyWander>().enabled = false;
@@ -114,6 +113,7 @@ public class BoucleGameplay : MonoBehaviour
             foreach(GameObject collectible in collectibles)
             {
                 collectible.transform.Find("Smoke").gameObject.SetActive(false);
+                collectible.GetComponent<MoveToCollectible>().isOccupied = false;
             }
         }
 
